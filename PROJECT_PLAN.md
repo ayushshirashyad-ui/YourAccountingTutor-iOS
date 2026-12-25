@@ -2,204 +2,240 @@
 
 ## 1. Executive Summary & Vision
 
-**YourAccountingTutor** is a native iOS study companion designed to help undergraduate students and self-learners master introductory financial accounting. Inspired by the pedagogical structure and clarity of ***Financial Accounting*** by **Warren, Reeve, and Fess**, the app breaks down traditionally intimidating accounting mechanics—debits, credits, the accounting equation, adjusting entries, and financial statements—into structured, bite-sized lessons paired with active-recall flashcards.
+**YourAccountingTutor** is a native iOS learning companion designed to take students from **complete beginners to finance and accounting experts**. The curriculum starts at the very beginning—everyday **Personal Finance** (income, budgeting, net worth, credit, taxes, and compounding)—before bridging naturally into **Corporate Financial Accounting** (inspired by the pedagogical structure of ***Financial Accounting*** by **Warren, Reeve, and Fess**) and advancing into **Corporate Finance** (time value of money, capital budgeting, WACC, valuation, and capital structure).
+
+Rather than passive reading alone, the app combines **organized step-by-step lessons**, **spaced-repetition flashcards**, and **rigorous multi-step assignments and capstones** so students develop true quantitative fluency and real-world financial judgment.
 
 ### Core Design Principles
-- **Offline-First & Fast:** All lessons, examples, and flashcard decks are bundled locally so students can study anywhere without an internet connection.
-- **Concept + Active Recall:** Every lesson teaches the *why* and *how* step by step, while the Flashcards tab reinforces terminology, normal balances, account classifications, and journal entries through spaced repetition.
-- **Accounting-Native Visuals:** Instead of walls of text, concepts are taught using interactive T-accounts, balanced journal entry tables, and live `Assets = Liabilities + Stockholders' Equity` equation indicators.
-- **Original Content Policy:** The curriculum sequence and topic taxonomy are *inspired by* Warren, Reeve, and Fess, while **100% of lesson prose, company scenarios, numerical examples, flashcards, and quiz questions will be originally authored** to respect copyright.
+- **Start From Zero, Scale to Mastery:** Assumes no prior finance or accounting knowledge. Personal net worth and cash flow introduce the exact mental models needed for corporate balance sheets, double-entry accounting, and discounted cash flow valuation.
+- **Learn → Recall → Apply → Master:** Every module pairs structured readings with active-recall flashcards, hands-on interactive labs, case studies, and mastery-gated assignments.
+- **Finance- & Accounting-Native Visuals:** Interactive `Assets = Liabilities + Equity` equation strips, T-accounts, balanced journal entry tables, amortization schedules, and DCF cash-flow timelines.
+- **Offline-First & Fast:** All lessons, flashcard decks, assignments, and financial calculators run locally on-device with zero network dependency.
+- **Original Content Policy:** The financial accounting track is *inspired by* the topic progression and pedagogical clarity of Warren, Reeve, and Fess, while **100% of prose, company scenarios, numbers, flashcards, and assignments are originally authored** to respect copyright.
 
 ---
 
 ## 2. Information Architecture & Bottom Tab Navigation
 
-The app uses a native SwiftUI `TabView` with a persistent bottom tab bar.
+The app uses a native SwiftUI `TabView` with a persistent 4-tab bottom bar, plus a **Track Selector** (`Personal Finance`, `Financial Accounting`, `Corporate Finance`) inside the `Lessons`, `Flashcards`, and `Practice` tabs.
 
-### Proposed Tab Structure (4 Tabs)
+### Bottom Tab Structure (4 Tabs)
 
 | Tab | Icon (SF Symbol) | Primary Purpose | MVP Scope |
 | :--- | :--- | :--- | :--- |
-| **1. Lessons** | `book.pages` | Organized curriculum grouped into Units and Chapters, with structured readings, worked examples, T-account visuals, and quick checks. | **Full MVP** (Unit 1: Chapters 1–4) |
-| **2. Flashcards** | `rectangle.on.rectangle.angled` | Spaced-repetition decks mapped by chapter and skill type (Definitions, Normal Balances, Journal Entries, Ratios). | **Full MVP** (SM-2 engine + Unit 1 decks) |
-| **3. Practice** | `checkmark.square` | Interactive accounting drills: Accounting Equation Builder, Debit/Credit Quick-Fire, Journal Entry Builder, and Chapter Quizzes. | **Lightweight in MVP** (Equation & Normal Balance drills); expanded in Phase 4 |
-| **4. Progress** | `chart.bar.xaxis` | Study streak, daily goal tracking, chapter mastery breakdown, weak-topic shortcuts, and app settings. | **Full MVP** |
-
-> **Review Decision #1:** Should **Practice** be its own 3rd bottom tab from Day 1, or should MVP start with **3 tabs (`Lessons`, `Flashcards`, `Progress`)** and embed quick practice checks inside Lessons until the dedicated Practice drills are built out? (Recommended: Keep **3 tabs** for a super-focused v1.0 MVP or **4 tabs** if you want standalone drills immediately visible.)
+| **1. Lessons** | `book.pages` | Organized 3-Track curriculum grouped into Units/Chapters, with structured readings, worked examples, financial visuals, and inline quick checks. | **Full MVP** (Track 1: Modules 1–4 + Track 2 Unit A: Ch. 5–8) |
+| **2. Flashcards** | `rectangle.on.rectangle.angled` | SM-2 spaced-repetition decks mapped by track and chapter (Concept, Normal Balance, Journal Entry, and Finance Formula cards). | **Full MVP** (SM-2 engine + Track 1 & Track 2 Unit A decks) |
+| **3. Practice** | `checklist` | Quick Drills, Graded Chapter Assignments (Problem Sets, Interactive Builders, Case Studies), Mastery Exams, and Track Capstones. | **Core in MVP** (Drills, Chapter Assignments & Mastery Exams); Capstones in Phase 4 |
+| **4. Progress** | `chart.bar.xaxis` | Track-by-track mastery dashboard, assignment grades, study streak, daily goals, weak-topic shortcuts, and settings. | **Full MVP** |
 
 ---
 
-## 3. Curriculum Roadmap (Inspired by Warren, Reeve, & Fess)
+## 3. Complete 3-Track Curriculum Roadmap (24 Modules + 3 Capstones)
 
-The **Lessons** tab organizes content into logical **Units** and **Chapters** mirroring the standard corporate-first introductory financial accounting sequence.
-
-### Phase 1 / MVP Content Scope: Unit 1 — Foundations & The Accounting Cycle
-
-Unit 1 represents the core foundation of the entire course. Mastering Chapters 1–4 gives students the mechanics needed for every subsequent topic.
-
-1. **Chapter 1: Introduction to Accounting & Business**
-   - Role of accounting in business & types of businesses (service, merchandising, manufacturing)
-   - GAAP, Business Entity, Cost, and Objectivity concepts
-   - The Accounting Equation (`Assets = Liabilities + Stockholders' Equity`)
-   - Analyzing business transactions and their effect on the equation
-   - Core Financial Statements (Income Statement, Statement of Stockholders' Equity, Balance Sheet, Statement of Cash Flows) & how they link together
-2. **Chapter 2: Analyzing Transactions**
-   - Accounts, Chart of Accounts, and T-Accounts
-   - Double-entry accounting: Debits, Credits, and Normal Balances (`DEAD CLIC` / `ADE LER` memory aids)
-   - Journalizing transactions (General Journal format)
-   - Posting to the General Ledger and preparing an Unadjusted Trial Balance
-   - Detecting common trial balance errors (transposition, slide)
-3. **Chapter 3: The Adjusting Process**
-   - Accrual basis vs. Cash basis accounting
-   - Revenue Recognition & Matching (Expense Recognition) principles
-   - Deferrals: Prepaid Expenses & Unearned Revenues
-   - Accruals: Accrued Revenues & Accrued Expenses
-   - Fixed Asset Depreciation basics (Accumulated Depreciation contra-asset)
-   - Preparing the Adjusted Trial Balance
-4. **Chapter 4: Completing the Accounting Cycle**
-   - Flow of data from Adjusted Trial Balance to Financial Statements
-   - Permanent (Real) vs. Temporary (Nominal) accounts
-   - Closing Entries (Closing Revenues, Expenses, Income Summary / Dividends)
-   - Post-Closing Trial Balance & Classified Balance Sheet (Current vs. Non-Current)
-
-### Post-MVP Content Expansion (Units 2–4)
-
-- **Unit 2: Accounting Systems & Merchandising Operations**
-  - **Chapter 5:** Accounting for Merchandising Businesses (Perpetual vs. Periodic inventory, FOB terms, purchase/sales discounts & returns, Multi-Step Income Statement)
-  - **Chapter 6:** Inventories (Cost flow assumptions: FIFO, LIFO, Weighted Average; Lower of Cost or NRV; inventory errors)
-- **Unit 3: Controls, Cash, Receivables & Long-Term Assets**
-  - **Chapter 7:** Internal Control & Cash (Internal control principles, Bank Reconciliations, Petty Cash)
-  - **Chapter 8:** Receivables (Allowance Method vs. Direct Write-Off, Aging of Receivables, Notes Receivable & Interest)
-  - **Chapter 9:** Long-Term Assets: Fixed & Intangible (Acquisition cost, Straight-Line, Units-of-Activity & Double-Declining-Balance depreciation, Asset Disposals, Goodwill & Amortization)
-- **Unit 4: Liabilities, Stockholders' Equity, Cash Flows & Analysis**
-  - **Chapter 10:** Current Liabilities & Payroll (Short-term notes, unearned revenue, contingencies, basic payroll liabilities)
-  - **Chapter 11:** Corporations: Stock & Dividends (Common/Preferred stock issuance, Treasury stock, Cash/Stock dividends, Stock splits)
-  - **Chapter 12:** Long-Term Liabilities: Bonds Payable (Issuing at Par, Discount, Premium; Interest amortization)
-  - **Chapter 13:** Statement of Cash Flows (Operating, Investing, Financing activities; Indirect method focus with Direct method overview)
-  - **Chapter 14:** Financial Statement Analysis (Horizontal & Vertical analysis; Liquidity, Solvency, and Profitability ratios)
+The curriculum is designed as one continuous learning journey from basic money literacy to corporate valuation.
 
 ---
 
-## 4. Detailed Feature Specifications
+### Track 1: Personal Finance & Money Foundations *(The Beginning)*
+*Builds intuitive fluency with cash flow, net worth, interest rates, taxes, and risk before introducing corporate double-entry mechanics.*
 
-### 4.1 Tab 1: Lessons (Organized Curriculum)
-
-#### Curriculum Home View
-- **Continue Learning Card:** Top banner linking directly to the last incomplete lesson.
-- **Unit & Chapter Accordion/List:**
-  - Each Unit displays a completion progress bar (e.g., `2 / 4 Chapters`).
-  - Each Chapter expands or drills down to **3–5 bite-sized Lessons** (target reading/interaction time: 4–7 minutes per lesson).
-  - Status badges per lesson: *Not Started*, *In Progress*, *Completed*, plus a Bookmark toggle.
-- **Search & Filter:** Filter by All / Bookmarked / Incomplete, or search by accounting term.
-
-#### Lesson Reader View
-Lessons are rendered from structured content blocks rather than plain markdown blobs so they stay clean, interactive, and consistent:
-1. **Learning Objectives Box:** 2–3 clear bullet points of what the student will master.
-2. **Concept Blocks:** Concise prose with tappable glossary terms (tapping a highlighted term like *Contra-Asset* shows a quick popover definition).
-3. **Callout Cards:**
-   - *GAAP / Rule Highlight* (Blue)
-   - *Equation / Formula* (Indigo)
-   - *Common Exam Pitfall* (Amber)
-4. **Accounting Visual Blocks:**
-   - **Equation Impact Strip:** Shows `Assets (+5,000) = Liabilities (0) + Equity (+5,000)` side-by-side.
-   - **Journal Entry Block:** Standard two-column Debit/Credit table with indentation for credit accounts and explanatory memo.
-   - **T-Account Block:** Visual left (Debit) and right (Credit) columns with ending balance calculation.
-5. **Interactive Mini-Check:** A 1-to-2 question knowledge check at the bottom of each lesson (e.g., multiple choice or "Which side increases this account?"). Answering unlocks the **Mark Lesson Complete** button and offers a shortcut: *"Practice this chapter's flashcards"*.
+- **Module 1: Money, Income, Taxes & Personal Cash Flow**
+  - How money flows: Gross income vs. net pay, paycheck deductions, progressive tax brackets (effective vs. marginal tax rates)
+  - Needs vs. wants, fixed vs. variable expenses, budgeting frameworks (50/30/20, zero-based budgeting)
+  - Building a Personal Cash Flow Statement (Inflows − Outflows = Net Savings / Surplus)
+- **Module 2: Banking, Emergency Funds & Personal Net Worth**
+  - Checking, High-Yield Savings Accounts (HYSA), CDs, and liquidity management
+  - Emergency fund sizing (3–6 months of core expenses)
+  - The Personal Balance Sheet: Personal Assets − Personal Liabilities = **Net Worth** *(directly introduces the logic of the Accounting Equation)*
+- **Module 3: Credit, Debt & Interest Mechanics**
+  - Simple vs. compound interest; APR vs. APY
+  - Credit scores, credit utilization, and cost of borrowing
+  - Loans & amortization: Credit cards, auto loans, student loans, mortgages
+  - Payoff strategies: Debt Avalanche (highest APR) vs. Debt Snowball (smallest balance)
+- **Module 4: Investing, Inflation & Risk Management**
+  - Inflation, real vs. nominal returns, and purchasing power
+  - Asset classes: Equities, bonds, index funds/ETFs, diversification
+  - Tax-advantaged accounts: 401(k), employer match, Traditional vs. Roth IRA, HSA
+  - Risk management: Health, disability, term life, and property insurance
 
 ---
 
-### 4.2 Tab 2: Flashcards (Active Recall & Spaced Repetition)
+### Track 2: Financial Accounting & Corporate Reporting *(Inspired by Warren, Reeve, & Fess)*
+*Transitions from personal net worth and cash flow to GAAP-compliant corporate accounting, double-entry bookkeeping, and the three financial statements.*
 
-#### Deck Organization
-- **Smart Study Queues (Top Section):**
-  - *Due Today* (aggregates all overdue/scheduled cards across unlocked chapters)
-  - *Weak / Missed Cards* (cards recently rated `Again` or `Hard`)
-  - *Debit & Credit Speed Drill* (filtered view for normal-balance cards)
-- **Chapter Decks (Grouped by Unit):**
-  - One deck per chapter (approx. 30–40 cards per chapter in Unit 1, ~140 cards for MVP), showing `New`, `Learning`, and `Due` counts.
-  - Option to study a single deck in **Spaced Repetition Mode** (scheduled) or **Cram / Review All Mode** (unscheduled, ideal before an exam).
+#### Unit A: Foundations & The Corporate Accounting Cycle *(Included in MVP)*
+- **Chapter 5: Introduction to Business Accounting & The Accounting Equation**
+  - Forms of business (sole proprietorship, partnership, corporation) & users of accounting data
+  - GAAP principles: Business Entity, Cost, Objectivity, Going Concern
+  - `Assets = Liabilities + Stockholders' Equity` and analyzing business transactions
+  - Overview of the 4 Financial Statements (Income Statement, Statement of Stockholders' Equity, Balance Sheet, Cash Flows)
+- **Chapter 6: Analyzing Transactions (Debits, Credits & T-Accounts)**
+  - Chart of Accounts & General Ledger T-Accounts
+  - Double-entry rules, Debits/Credits, and Normal Balances (`ADE LER` / `DEAD CLIC`)
+  - Journalizing entries, posting to the ledger, and preparing an Unadjusted Trial Balance
+  - Diagnosing trial balance errors (transposition, slide, missing side)
+- **Chapter 7: The Adjusting Process**
+  - Accrual vs. Cash basis accounting
+  - Revenue Recognition & Matching (Expense Recognition) principles
+  - Deferrals (Prepaid Expenses, Unearned Revenue) & Accruals (Accrued Revenue, Accrued Expense)
+  - Depreciation basics & Accumulated Depreciation (contra-asset); Adjusted Trial Balance
+- **Chapter 8: Completing the Accounting Cycle**
+  - Preparing full Financial Statements from an Adjusted Trial Balance
+  - Temporary (Nominal) vs. Permanent (Real) accounts
+  - Closing entries (Revenues, Expenses, Dividends) & Post-Closing Trial Balance
+  - Classified Balance Sheet (Current vs. Non-Current Assets & Liabilities)
 
-#### Specialized Accounting Card Templates
-Instead of generic front/back text only, cards support structured metadata so the UI renders clean accounting layouts:
-1. **Concept / Terminology Card**
-   - *Front:* Term or scenario prompt (e.g., *"What does the Matching Principle require?"*)
-   - *Back:* Clear definition + 1-sentence concrete example.
-2. **Account Classification & Normal Balance Card**
-   - *Front:* Account name (e.g., *"Accumulated Depreciation"*)
-   - *Back:* Category (`Contra-Asset`), Financial Statement (`Balance Sheet`), Normal Balance (`Credit`).
-3. **Transaction → Journal Entry Card**
-   - *Front:* Business event (e.g., *"Paid $1,200 cash for a 12-month insurance policy."*)
-   - *Back:* Formatted Debit/Credit entry (`Dr. Prepaid Insurance $1,200 / Cr. Cash $1,200`) + brief rationale.
-4. **Formula / Ratio Card**
-   - *Front:* Ratio name & category (e.g., *"Current Ratio (Liquidity)"*)
-   - *Back:* Formula + interpretation rule of thumb.
+#### Unit B: Merchandising & Inventories *(Post-MVP Expansion)*
+- **Chapter 9: Merchandising Businesses** (Perpetual vs. periodic inventory, FOB shipping/destination, purchase/sales returns & discounts, Multi-Step Income Statement)
+- **Chapter 10: Inventories** (FIFO, LIFO, Weighted Average cost flow assumptions, Lower of Cost or NRV, impact of inventory errors on COGS and Net Income)
 
-#### Study Session UX
-- Smooth 3D card flip animation on tap (with optional subtle haptic feedback).
-- Keyboard/gesture ergonomics: Tap to flip; swipe or tap 4 confidence buttons after flipping:
-  - **Again** (re-queue in current session, reset interval)
-  - **Hard** (short interval)
-  - **Good** (standard SM-2 multiplier)
-  - **Easy** (extended interval)
-- Progress bar at top (`12 / 20 cards`) + session summary screen showing accuracy, time spent, and newly mastered cards.
+#### Unit C: Controls, Cash, Receivables & Long-Term Assets *(Post-MVP Expansion)*
+- **Chapter 11: Internal Control & Cash** (SOX principles, segregation of duties, Bank Reconciliations, petty cash)
+- **Chapter 12: Receivables** (Accounts Receivable, Allowance Method vs. Direct Write-Off, Aging Schedule, Notes Receivable & interest)
+- **Chapter 13: Long-Term Assets: Fixed & Intangible** (Capitalization vs. expense, Straight-Line, Units-of-Activity, Double-Declining-Balance depreciation, asset disposals, Goodwill & amortization)
 
----
-
-### 4.3 Tab 3: Practice (Interactive Drills & Quizzes)
-
-*(Lightweight in MVP, expanded in Phase 4)*
-- **Normal Balance Blitz:** 60-second or 10-question round classifying accounts as `Asset`, `Liability`, `Equity`, `Revenue`, or `Expense`, and picking `Debit` or `Credit` to increase.
-- **Accounting Equation Simulator:** Given a business transaction, tap `+` or `-` on `Assets`, `Liabilities`, and `Equity` and verify the equation stays balanced.
-- **Journal Entry Builder (Phase 4):** Interactive multi-line entry builder where students pick Debit account(s), Credit account(s), and dollar amounts; validates that `Total Debits == Total Credits` and explains specific line mistakes.
-- **Chapter Mastery Quiz:** 10-question end-of-chapter assessment with immediate step-by-step explanations.
+#### Unit D: Liabilities, Equity, Cash Flows & Statement Analysis *(Post-MVP Expansion)*
+- **Chapter 14: Current Liabilities & Payroll** (Short-term notes, unearned revenue, sales tax payable, payroll taxes, contingent liabilities)
+- **Chapter 15: Corporations: Stock & Dividends** (Common & Preferred stock issuance, Treasury stock, Cash/Stock dividends, stock splits, Retained Earnings)
+- **Chapter 16: Long-Term Liabilities & Bonds** (Issuing bonds at par, discount, and premium; Effective Interest vs. Straight-Line amortization; debt retirement)
+- **Chapter 17: Statement of Cash Flows** (Operating, Investing, Financing activities; Indirect method reconciliation from Net Income + Direct method overview)
+- **Chapter 18: Financial Statement Analysis** (Horizontal & vertical analysis; Liquidity, Solvency, Profitability, and Market ratios; DuPont analysis)
 
 ---
 
-### 4.4 Tab 4: Progress & Settings
+### Track 3: Corporate Finance & Valuation *(Strategic Decision-Making)*
+*Uses the financial statements from Track 2 to answer how corporations invest capital, fund operations, manage risk, and create shareholder value.*
 
-- **Overview Hero:** Current study streak (days), Daily Goal ring (e.g., `15 / 20 flashcards today`), and Total Lessons Completed.
-- **Chapter Mastery Breakdown:** Visual list/chart showing combined Lesson completion % and Flashcard retention % per chapter, highlighting the weakest chapter with a one-tap *"Review Now"* CTA.
-- **Settings:**
-  - Daily Flashcard Goal (10 / 20 / 30 / 50 cards)
-  - Daily Study Reminder (Local notification time picker)
-  - Haptic Feedback toggle
-  - Appearance override (System / Light / Dark)
-  - Reset Study Progress (with confirmation alert)
+- **Module 19: Time Value of Money (TVM) in Corporate Finance**
+  - Present Value (PV), Future Value (FV), compounding frequency
+  - Annuities, annuities due, perpetuities, and growing perpetuities
+  - Solving for discount rates and cash-flow timelines
+- **Module 20: Financial Forecasting & Free Cash Flow**
+  - Moving from Accounting Net Income to Cash Flow: EBIT, EBITDA, NOPAT
+  - Working capital changes ($\Delta \text{NWC}$) and Capital Expenditures (CapEx)
+  - Free Cash Flow to the Firm (FCFF) and Free Cash Flow to Equity (FCFE)
+- **Module 21: Risk, Return & Cost of Capital**
+  - Expected return, variance, diversification, and systematic vs. unsystematic risk
+  - Beta and the Capital Asset Pricing Model (CAPM) for Cost of Equity ($K_e$)
+  - After-tax Cost of Debt ($K_d(1-T)$) and Weighted Average Cost of Capital (**WACC**)
+- **Module 22: Capital Budgeting & Investment Appraisal**
+  - Net Present Value (**NPV**) and Internal Rate of Return (**IRR**)
+  - Payback Period, Discounted Payback, Profitability Index, and MIRR
+  - Incremental cash flows, sunk costs, opportunity costs, and capital rationing
+- **Module 23: Capital Structure, Leverage & Payout Policy**
+  - Operating leverage vs. financial leverage
+  - Debt vs. Equity tradeoffs: interest tax shields vs. financial distress costs (Modigliani-Miller intuition)
+  - Capital return decisions: cash dividends vs. share repurchases
+- **Module 24: Corporate Valuation & Working Capital Management**
+  - Cash Conversion Cycle (DIO, DSO, DPO) and short-term liquidity optimization
+  - Discounted Cash Flow (**DCF**) valuation (explicit forecast + Terminal Value via Gordon Growth & Exit Multiple)
+  - Relative valuation multiples (`EV/EBITDA`, `EV/Revenue`, `P/E`) and M&A accretion/dilution basics
 
 ---
 
-## 5. Technical Architecture (iOS / SwiftUI)
+## 4. Expert-Mastery Assignment System
 
-### 5.1 Tech Stack & Requirements
-- **Minimum Deployment Target:** iOS 17.0 (enables `@Observable`, `SwiftData`, `Swift Charts`, modern `NavigationStack`, and `TipKit`).
-- **Language & Frameworks:** Swift 5.10+, 100% SwiftUI, SwiftData, UserNotifications, Swift Charts.
-- **External Dependencies:** Zero third-party dependencies required for MVP (keeps build times fast, avoids CocoaPods/SPM bloat, and guarantees long-term maintainability).
+To ensure students move beyond passive recognition to **expert-level execution**, every single module/chapter (all 24 modules) includes a **4-part graded Assignment Suite**, culminating in **3 Track Capstone Projects**.
 
-### 5.2 Architectural Pattern
-- **MVVM + Services/Repositories** with Swift `@Observable` view models:
-  - **Content Layer (Read-Only):** Loads bundled, versioned JSON curriculum and flashcard decks into strongly-typed `Codable` domain models.
-  - **Persistence Layer (Read-Write):** `SwiftData` models store user state independently of content text, keyed by stable string IDs (e.g., `ch01_l02`, `fc_ch02_014`). This guarantees that editing a typo in a bundled JSON file in a future app update never wipes out a student's progress.
-  - **Domain Services:**
-    - `SpacedRepetitionEngine`: Pure Swift implementation of the SM-2 algorithm (`easeFactor`, `intervalDays`, `repetitions`, `nextReviewDate`), completely unit-testable.
-    - `ContentLoader`: Parses and caches bundled JSON modules asynchronously.
-    - `AccountingValidator`: Validates journal entries (`debits == credits`) and equation checks.
+### 4.1 Per-Module Assignment Structure (96 Graded Assignments Total)
 
-### 5.3 Data Models
+Each of the 24 modules/chapters unlocks **4 required assignment components** (students must achieve **≥ 85%** overall module assignment mastery to earn the module's *Expert* seal):
+
+1. **Assignment A — Quantitative Mechanics Drill (15–20 problems per module; ~420+ problems total)**
+   - Focused, step-verified calculation or classification tasks with randomized/varied numerical parameters where applicable.
+   - *Examples:* Marginal vs. effective tax computation (Mod 1), APR-to-monthly debt amortization (Mod 3), Normal Balance classification (Ch 6), FIFO/LIFO COGS calculation (Ch 10), WACC & CAPM calculation (Mod 21), NPV & IRR evaluation (Mod 22).
+2. **Assignment B — Interactive Builder Lab (1–2 multi-step simulations per module; ~32 labs total)**
+   - Hands-on workspace inside the app where students construct financial artifacts step by step and receive real-time structural validation:
+     - *Personal Finance Labs:* Monthly Zero-Based Budget Builder, Net Worth Statement Builder, Debt Avalanche vs. Snowball Simulator, 30-Year Compounding & Roth vs. Traditional Tax Lab.
+     - *Accounting Labs:* Transaction Equation Matrix, General Journal Entry Builder (`Total Debits == Total Credits` validator), T-Account Posting Ledger, Adjusting Entries Worksheet, Bank Reconciliation Table, Inventory Cost Layer Table, Indirect Cash Flow Statement Builder.
+     - *Corporate Finance Labs:* FCFF Calculation Worksheet, WACC Sensitivity Builder, Capital Budgeting NPV/IRR Comparator, 5-Year DCF Valuation Table.
+3. **Assignment C — Real-World Applied Case Study (1 multi-part scenario per module; 24 cases total)**
+   - Realistic, multi-question narrative problem requiring judgment, trade-off analysis, and diagnostics.
+   - *Examples:*
+     - *Personal Finance:* "Maya earns \$68,000, carries \$9,500 at 24% APR, and has a 4% employer 401(k) match—sequence her optimal cash allocation over 12 months."
+     - *Financial Accounting:* "Northstar Supply shows \$120k Net Income but negative operating cash flow—identify the accrual, receivables, and inventory drivers."
+     - *Corporate Finance:* "Compare replacing an aging manufacturing line (high upfront CapEx, lower operating cost) vs. outsourcing using incremental cash flows, WACC, and NPV."
+4. **Assignment D — Module Mastery Exam (10–15 mixed questions per module; 24 exams total)**
+   - Timed or untimed closed-hint assessment mixing conceptual traps, calculations, and journal/statement interpretation.
+   - Passing threshold: **85%**. Any missed question displays a complete step-by-step worked solution and automatically tags the corresponding flashcard(s) into the student's *Weak / Missed* review queue.
+
+### 4.2 Three Track Capstone Projects (Comprehensive Expert Milestones)
+
+Completing all modules in a Track unlocks a multi-stage **Capstone Project**:
+
+| Capstone | Scope & Deliverable | Mastery Criteria |
+| :--- | :--- | :--- |
+| **Capstone 1: Personal Financial Blueprint** *(End of Track 1)* | Build a cohesive 5-year plan for a realistic household profile: compute after-tax take-home pay, balance a monthly cash flow budget, create a debt payoff schedule, size an emergency fund, allocate retirement accounts, and project Year 1 & Year 5 Net Worth. | Cash flow balances to zero deficit; debt payoff order minimizes total interest; Net Worth reconciliation passes automated validation. |
+| **Capstone 2: Full Corporate Accounting Cycle** *(End of Track 2)* | Process **20 realistic business transactions** for a fictional merchandising/service corporation: record journal entries, post to T-accounts, verify Unadjusted Trial Balance, prepare **6 adjusting entries**, build Income Statement, Statement of Stockholders' Equity, Classified Balance Sheet, Statement of Cash Flows, closing entries, and compute 6 key financial ratios. | All debits equal credits across every stage; Balance Sheet balances (`A = L + SE`); Net Income flows accurately to Retained Earnings; ratio diagnostics ≥ 85%. |
+| **Capstone 3: Corporate Valuation & Capital Allocation Memo** *(End of Track 3)* | Given 3 years of historical financial statements for a target company, calculate historical ratios, project 5 years of Free Cash Flow (FCFF), compute WACC via CAPM and after-tax cost of debt, run a DCF valuation (with Terminal Value sensitivity), compare against peer `EV/EBITDA` multiples, and evaluate a proposed expansion project via NPV/IRR. | WACC, FCFF, Terminal Value, and Enterprise-to-Equity Value bridge fall within exact tolerance; investment recommendation aligns with NPV/valuation math. |
+
+---
+
+## 5. Detailed Feature Specifications
+
+### 5.1 Tab 1: Lessons (3-Track Organized Curriculum)
+- **Track Switcher:** Segmented control or horizontal pill selector at the top: `Personal Finance` | `Accounting` | `Corporate Finance`.
+- **Continue Learning Banner:** Direct shortcut to the active module and lesson.
+- **Structured Lesson Reader:**
+  - Learning Objectives header
+  - Concise prose with tappable inline glossary terms
+  - Callout cards (*Rule / GAAP*, *Formula / TVM*, *Common Pitfall*)
+  - Accounting & Finance Visual Blocks: Equation Impact Strip, General Journal Table, T-Account Diagram, Cash-Flow Timeline, Amortization/DCF Mini-Table
+  - 1–2 question **Inline Quick Check** at the bottom before marking a lesson complete.
+
+### 5.2 Tab 2: Flashcards (Active Recall & Spaced Repetition)
+- **Smart Queues:** *Due Today*, *Weak / Missed Cards*, *Formulas & Ratios*, *Debits & Credits Blitz*.
+- **Track & Chapter Decks:** ~30–40 cards per module (~140+ per unit; ~750+ cards across the full 24-module curriculum) with **Spaced Repetition Mode** (SM-2) and **Cram Mode**.
+- **Five Specialized Card Templates:**
+  1. *Concept / Principle Card* (term + 1-sentence practical example)
+  2. *Account Classification & Normal Balance Card* (Account → Type, Statement, Normal Balance)
+  3. *Transaction → Journal Entry Card* (Business event → balanced `Dr. / Cr.` entry + rationale)
+  4. *Personal Finance Scenario Card* (Situation → optimal financial rule/action)
+  5. *Finance & Accounting Formula Card* (Metric/Ratio → formula + interpretation benchmark, e.g., WACC, NPV, Current Ratio, ROE)
+
+### 5.3 Tab 3: Practice (Drills, Assignments & Capstones)
+- **Quick Drills (Unweighted Practice):** Normal Balance Blitz, Accounting Equation Simulator, TVM / Compounding Quick-Calc.
+- **Module Assignments Hub:** Displays each module's 4-part checklist (`Drill`, `Builder Lab`, `Case Study`, `Mastery Exam`) with scores, attempt history, and the `85% Mastery` badge status.
+- **Capstone Projects Section:** Multi-step guided workspaces with save-and-resume support.
+
+### 5.4 Tab 4: Progress & Settings
+- **Overview Hero:** Study streak, Daily Flashcard Goal ring, Lessons Completed, and **Assignments Mastered (`X / 96`)**.
+- **Track & Chapter Mastery Breakdown:** Visual breakdown combining Lesson completion, Flashcard retention, and Assignment scores—highlighting the weakest module with a one-tap *"Fix Weak Spot"* action.
+- **Settings:** Daily flashcard goal, local reminder notifications, haptic feedback toggle, Light/Dark/System theme override, and progress reset.
+
+---
+
+## 6. Technical Architecture (iOS / SwiftUI)
+
+### 6.1 Tech Stack & Requirements
+- **Minimum Deployment Target:** iOS 17.0+ (`@Observable`, `SwiftData`, `Swift Charts`, `NavigationStack`, `TipKit`).
+- **Language & Frameworks:** Swift 5.10+, 100% SwiftUI, SwiftData, Swift Charts, UserNotifications.
+- **Dependencies:** Zero third-party dependencies for MVP.
+
+### 6.2 Architectural Pattern & Core Engines
+- **MVVM + Domain Services** using `@Observable` view models:
+  - `ContentLoader`: Loads read-only bundled JSON tracks, modules, lessons, flashcards, and assignments keyed by stable string IDs (e.g., `pf_m01_l02`, `fa_ch06_lab01`, `cf_m22_case01`).
+  - `SpacedRepetitionEngine`: Pure Swift SM-2 scheduler (`easeFactor`, `intervalDays`, `repetitions`, `nextReviewDate`, `lapseCount`).
+  - `AccountingValidator`: Validates journal entries (`sum(debits) == sum(credits)`), T-account balances, trial balance equality, and 3-statement linkages.
+  - `FinanceCalculatorEngine`: Deterministic pure-Swift financial math engine for PV, FV, NPV, IRR (Newton-Raphson/bisection), loan amortization schedules, effective tax brackets, FIFO/LIFO inventory layers, depreciation schedules, and WACC—used both to verify student inputs and generate worked explanations.
+
+### 6.3 Data Models
 
 #### Bundled Static Content (`Codable`, Read-Only)
-- `Unit`: `id`, `order`, `title`, `subtitle`, `chapterIDs`
-- `Chapter`: `id`, `unitID`, `number`, `title`, `summary`, `estimatedMinutes`, `lessons: [Lesson]`
+- `Track`: `id` (`personalFinance`, `financialAccounting`, `corporateFinance`), `order`, `title`, `subtitle`
+- `Module` / `Chapter`: `id`, `trackID`, `unitTitle`, `number`, `title`, `estimatedMinutes`, `lessons: [Lesson]`, `assignmentIDs: [String]`
 - `Lesson`: `id`, `title`, `learningObjectives`, `blocks: [LessonBlock]`, `quickCheck: [QuizQuestion]`
-- `LessonBlock` (enum): `.paragraph`, `.callout`, `.equationImpact`, `.journalEntry`, `.tAccount`, `.keyTerms`
-- `Flashcard`: `id`, `chapterID`, `cardType` (`concept`, `classification`, `journalEntry`, `formula`), `front`, `back`, `hint`, `metadata` (normal balance, account type, journal lines)
+- `LessonBlock` (enum): `.paragraph`, `.callout`, `.equationImpact`, `.journalEntry`, `.tAccount`, `.cashFlowTimeline`, `.formulaCard`, `.keyTerms`
+- `Flashcard`: `id`, `moduleID`, `cardType`, `front`, `back`, `hint`, `metadata`
+- `Assignment`: `id`, `moduleID`, `kind` (`drill`, `builderLab`, `caseStudy`, `masteryExam`, `capstone`), `title`, `passingScore` (default `0.85`), `steps: [AssignmentStep]`
 
 #### User Progress (`@Model` in SwiftData)
 - `LessonProgress`: `lessonID` (unique), `isCompleted`, `isBookmarked`, `lastOpenedAt`, `quickCheckScore`
 - `FlashcardState`: `cardID` (unique), `repetitions`, `intervalDays`, `easeFactor`, `nextReviewDate`, `lastReviewedAt`, `lapseCount`
-- `StudySessionLog`: `date`, `cardsReviewed`, `correctCount`, `lessonsCompleted`, `durationSeconds`
-- `QuizAttempt`: `id`, `chapterID`, `date`, `score`, `totalQuestions`
+- `AssignmentAttempt`: `id`, `assignmentID`, `startedAt`, `completedAt`, `score`, `isPassed`, `savedDraftJSON` (allows saving multi-step labs & capstones mid-way)
+- `StudySessionLog`: `date`, `cardsReviewed`, `correctCount`, `lessonsCompleted`, `assignmentsCompleted`, `durationSeconds`
 
-### 5.4 Proposed Project Directory Structure
+### 6.4 Proposed Project Directory Structure
 
 ```text
 YourAccountingTutor-iOS/
@@ -210,129 +246,105 @@ YourAccountingTutor-iOS/
     │   ├── YourAccountingTutorApp.swift
     │   └── RootTabView.swift
     ├── DesignSystem/
-    │   ├── Theme.swift                  # Colors, typography, spacing tokens
+    │   ├── Theme.swift
     │   └── Components/
     │       ├── AccountingEquationView.swift
     │       ├── JournalEntryTableView.swift
     │       ├── TAccountView.swift
+    │       ├── CashFlowTimelineView.swift
     │       └── ProgressRingView.swift
     ├── Models/
-    │   ├── Content/                     # Codable structs for JSON curriculum & cards
+    │   ├── Content/                     # Track, Module, Lesson, Flashcard, Assignment
     │   └── Persistence/                 # SwiftData @Model classes
     ├── Services/
     │   ├── ContentLoader.swift
-    │   ├── SpacedRepetitionEngine.swift # SM-2 scheduling logic
+    │   ├── SpacedRepetitionEngine.swift
+    │   ├── AccountingValidator.swift
+    │   ├── FinanceCalculatorEngine.swift
     │   ├── StreakCalculator.swift
     │   └── NotificationScheduler.swift
     ├── Resources/
     │   └── Curriculum/
     │       ├── curriculum_index.json
-    │       ├── ch01_lessons.json
-    │       ├── ch01_flashcards.json
-    │       └── ...
+    │       ├── track1_personal_finance/
+    │       ├── track2_financial_accounting/
+    │       └── track3_corporate_finance/
     ├── Features/
     │   ├── Lessons/
-    │   │   ├── CurriculumListView.swift
-    │   │   ├── ChapterDetailView.swift
-    │   │   ├── LessonReaderView.swift
-    │   │   └── LessonsViewModel.swift
     │   ├── Flashcards/
-    │   │   ├── DecksHomeView.swift
-    │   │   ├── FlashcardStudyView.swift
-    │   │   ├── FlashcardContentView.swift
-    │   │   └── FlashcardsViewModel.swift
     │   ├── Practice/
     │   │   ├── PracticeHubView.swift
-    │   │   ├── NormalBalanceDrillView.swift
-    │   │   ├── EquationSimulatorView.swift
-    │   │   └── JournalEntryBuilderView.swift
+    │   │   ├── QuickDrills/
+    │   │   ├── Assignments/
+    │   │   │   ├── QuantitativeDrillView.swift
+    │   │   │   ├── BuilderLabView.swift
+    │   │   │   ├── CaseStudyView.swift
+    │   │   │   └── MasteryExamView.swift
+    │   │   └── Capstones/
     │   └── Progress/
-    │       ├── ProgressDashboardView.swift
-    │       └── SettingsView.swift
     └── Tests/
         ├── YourAccountingTutorTests/
         │   ├── SpacedRepetitionTests.swift
-        │   ├── ContentIntegrityTests.swift
-        │   └── AccountingValidatorTests.swift
+        │   ├── AccountingValidatorTests.swift
+        │   ├── FinanceCalculatorTests.swift
+        │   └── ContentIntegrityTests.swift
         └── YourAccountingTutorUITests/
-            └── CoreNavigationUITests.swift
 ```
-
----
-
-## 6. Visual Design & UX Guidelines
-
-- **Color Palette (Finance & Study Aesthetic):**
-  - *Primary Accent:* Deep Navy / Slate Blue (trust, clarity)
-  - *Assets / Positive / Correct / Balanced:* Emerald Green
-  - *Liabilities / Warnings / Needs Review:* Warm Amber / Coral
-  - *Equity / Accents:* Indigo
-  - *Surfaces:* Clean off-white (`#F8F9FB`) in Light Mode, deep charcoal (`#111418`) in Dark Mode with crisp elevated card backgrounds.
-- **Typography:** Native SF Pro with `monospacedDigit()` on all dollar amounts, T-accounts, and journal tables so columns align cleanly.
-- **Accessibility:**
-  - Full Dynamic Type support across lesson blocks and flashcards.
-  - High-contrast text and colorblind-safe indicators (always pair green/red with icons/labels like `+` / `-` or `Dr.` / `Cr.`).
-  - VoiceOver labels for T-accounts and journal entries.
 
 ---
 
 ## 7. Phased Execution Roadmap
 
-### Phase 0: Foundation & Content Architecture
-- Initialize Xcode project (`YourAccountingTutor`), configure SwiftData container, and set up unit test target.
-- Finalize JSON schemas for `Lesson`, `LessonBlock`, `Flashcard`, and `QuizQuestion`.
-- Build `Theme.swift` and core accounting UI components (`JournalEntryTableView`, `TAccountView`, `AccountingEquationView`).
-- **Exit Criteria:** App compiles cleanly; sample JSON parses into models; accounting UI components preview accurately in Light & Dark modes.
+### Phase 0: Foundation, Math Engines & Content Schemas
+- Initialize Xcode project (`YourAccountingTutor`), configure SwiftData models, and build `Theme.swift` + shared financial UI components.
+- Implement and unit-test `SpacedRepetitionEngine`, `AccountingValidator`, and `FinanceCalculatorEngine` (TVM, NPV, IRR, amortization, tax brackets).
+- Finalize JSON schemas for Lessons, Flashcards, Assignments, and Capstones.
 
-### Phase 1: Organized Lessons Tab (MVP)
-- Build `RootTabView` with bottom navigation tabs.
-- Implement `CurriculumListView`, `ChapterDetailView`, and `LessonReaderView` (including tappable glossary terms and inline Quick Checks).
-- Author original content for **Unit 1 (Chapters 1–4)**: ~16–20 structured lessons with worked examples and T-accounts.
-- Wire `LessonProgress` persistence in SwiftData.
-- **Exit Criteria:** A student can browse Units/Chapters, read all Chapter 1–4 lessons, complete quick checks, and see persistent completion progress.
+### Phase 1: Lessons Tab — Starting From the Beginning (MVP)
+- Build `RootTabView` (4 bottom tabs) and Track Switcher.
+- Implement `Lessons` views (`CurriculumListView`, `LessonReaderView`, glossary popovers, inline quick checks).
+- Author original lessons starting from the very beginning:
+  - **Track 1 (Personal Finance: Modules 1–4)** — ~16 lessons
+  - **Track 2 Unit A (Accounting Cycle: Chapters 5–8)** — ~18 lessons
 
 ### Phase 2: Flashcards Tab & Spaced Repetition (MVP)
-- Implement `SpacedRepetitionEngine` (SM-2) with comprehensive unit tests.
-- Build `DecksHomeView` (Due Today, Weak Cards, Chapter Decks) and `FlashcardStudyView` (3D flip animation, 4-rating controls, cram mode, summary screen).
-- Build specialized card views for Concept, Classification/Normal Balance, Journal Entry, and Formula cards.
-- Author **~140 original flashcards** mapped to Chapters 1–4.
-- **Exit Criteria:** Students can study due cards or cram a chapter deck, ratings update `nextReviewDate` accurately in SwiftData, and session stats persist.
+- Build `DecksHomeView` (Smart Queues + Track/Module decks) and `FlashcardStudyView` (3D flip, SM-2 ratings, cram mode, session summary).
+- Implement all 5 accounting & finance card renderers.
+- Author **~260 original flashcards** covering Track 1 (Modules 1–4) and Track 2 Unit A (Chapters 5–8).
 
-### Phase 3: Practice Basics, Progress Tab & v1.0 Polish (MVP Release Candidate)
-- Implement `NormalBalanceDrillView` and `EquationSimulatorView`.
-- Implement `ProgressDashboardView` (streak calculation, daily goal ring, chapter mastery breakdown) and `SettingsView` (daily reminder notifications, goal configuration, reset option).
-- Run `ContentIntegrityTests` (verifies unique IDs, valid chapter references, and balanced journal entries across every JSON file).
-- Accessibility pass (Dynamic Type, VoiceOver, Dark Mode) and UI tests.
-- **Exit Criteria:** Ready for TestFlight beta testing with students.
+### Phase 3: Practice & Assignments Engine + Progress Tab (MVP Release Candidate)
+- Build the Assignment Suite views (`QuantitativeDrillView`, `BuilderLabView`, `CaseStudyView`, `MasteryExamView`) with **85% mastery gating** and draft-saving.
+- Author **32 full assignments** (4 per module × 8 MVP modules) covering Track 1 and Track 2 Unit A, plus Quick Drills.
+- Build `ProgressDashboardView` (streak, assignment grades, weak-spot diagnostics) and `SettingsView`.
+- Run `ContentIntegrityTests` (verifies balanced journal entries, valid tolerances on finance math answers, unique IDs, and zero broken links) + accessibility & Dark Mode QA.
 
-### Phase 4: Post-MVP Expansion (v1.1 – v1.3)
-- **v1.1:** Interactive `JournalEntryBuilderView` + Chapter Mastery Quizzes + Unit 2 content (Chapters 5–6: Merchandising & Inventories).
-- **v1.2:** Unit 3 content (Chapters 7–9: Cash/Internal Controls, Receivables, Long-Term Assets).
-- **v1.3:** Unit 4 content (Chapters 10–14: Liabilities, Equity, Bonds, Cash Flows, Financial Analysis) + optional iCloud CloudKit sync & iPad split-view layout.
+### Phase 4: Full Corporate Accounting, Corporate Finance & Capstones (v1.1 – v1.3)
+- **v1.1 (Complete Financial Accounting):** Author Track 2 Units B–D (Chapters 9–18: Merchandising, Inventory, Cash/Controls, Receivables, Fixed Assets, Bonds, Equity, Cash Flows, Ratios) + 40 assignments + ~320 flashcards + **Capstone 1 (Personal Financial Blueprint)** & **Capstone 2 (Full Corporate Accounting Cycle)**.
+- **v1.2 (Corporate Finance & Valuation):** Author Track 3 (Modules 19–24: TVM, Free Cash Flow, CAPM/WACC, Capital Budgeting NPV/IRR, Capital Structure, DCF & Multiples Valuation) + 24 assignments + ~180 flashcards + **Capstone 3 (Corporate Valuation & Capital Allocation Memo)**.
+- **v1.3 (Polish & Scale):** Optional iCloud CloudKit sync, iPad split-view workspace for multi-statement labs and capstones, and downloadable PDF/CSV study transcripts.
 
 ---
 
-## 8. Testing & Content Quality Assurance
+## 8. Testing & Quality Assurance
 
 1. **Automated Content Integrity Suite (`ContentIntegrityTests`):**
-   - Verifies every bundled JSON file decodes without errors.
-   - Verifies no duplicate `lessonID`, `cardID`, or `questionID`.
-   - Verifies every `JournalEntry` block and journal-entry flashcard balances (`sum(debits) == sum(credits)`).
-   - Verifies every lesson has at least one learning objective and one quick check.
-2. **Logic Unit Tests:**
-   - SM-2 interval, ease-factor bounds (minimum `1.3`), and lapse reset behavior.
-   - Streak calculation across midnight boundaries and missed days.
+   - Decodes every track, lesson, flashcard, assignment, and capstone JSON file.
+   - Verifies unique IDs across all 24 modules, ~750+ flashcards, and 96+ assignments.
+   - Verifies every journal entry (`sum(debits) == sum(credits)`) and cross-checks assignment answer keys against `FinanceCalculatorEngine` (NPV, IRR, WACC, amortization, FIFO/LIFO, depreciation).
+2. **Engine Unit Tests:**
+   - SM-2 interval math, lapse resets, and ease-factor floor (`1.3`).
+   - `FinanceCalculatorEngine` edge cases (0% interest, negative cash flows in IRR, partial-year depreciation).
+   - `AccountingValidator` trial balance and 3-statement balance checks.
 3. **UI Tests:**
-   - Switching between bottom tabs preserves navigation state.
-   - Completing a lesson updates the chapter progress indicator.
-   - Completing a flashcard review decrements the `Due Today` counter.
+   - Switching tracks and bottom tabs while preserving navigation state.
+   - Saving an in-progress Builder Lab assignment and resuming it after relaunch.
+   - Completing a Mastery Exam and verifying missed-card propagation to Flashcards.
 
 ---
 
 ## 9. Open Decisions for Review
 
-Before starting implementation, please review and confirm:
-1. **Bottom Tabs in MVP:** Do you prefer **3 tabs (`Lessons`, `Flashcards`, `Progress`)** with quick drills inside Lessons for v1.0, or **4 tabs (`Lessons`, `Flashcards`, `Practice`, `Progress`)** right from the start?
-2. **Minimum iOS Version:** Is **iOS 17.0+** good (gives us SwiftData, `@Observable`, and Swift Charts cleanly), or do you need iOS 16 support?
-3. **MVP Chapter Scope:** Are **Chapters 1–4 (the full Accounting Cycle)** the right starting scope for v1.0 before expanding to Merchandising, Inventory, Assets, and Cash Flows?
-4. **App Name & Branding:** Confirm `YourAccountingTutor` as the display name (or let me know if you want a shorter home-screen name like `AcctTutor` or `LedgerLab`).
+1. **Visual Theme Choice:** From the UI mockups in `mockups.html`, do you want **Option A (Classic Ledger — Navy & Emerald)**, **Option B (Warm Paper & Ink — Forest & Terracotta)**, or **Option C (Modern Focus — Cobalt & Mint)**?
+2. **Assignment Mastery Threshold:** Is **85%** the right passing bar for Chapter Mastery Exams and Assignments to earn the *Expert* badge, or would you prefer **80%** or **90%**?
+3. **Module Unlocking Behavior:** Should students be free to jump to any Track/Module immediately (e.g., a college student jumping straight to Financial Accounting Chapter 5), or should modules unlock sequentially by default with an optional *"Unlock All Tracks"* toggle in Settings? *(Recommended: Keep all Tracks accessible with a "Recommended Path: Start Here" badge on Track 1 Module 1.)*
+4. **Minimum iOS Version:** Confirm **iOS 17.0+** and app name **YourAccountingTutor** (or let me know if you'd like to broaden the display name to reflect Personal + Corporate Finance, such as `YourFinanceTutor` or `Ledger & Capital`).
