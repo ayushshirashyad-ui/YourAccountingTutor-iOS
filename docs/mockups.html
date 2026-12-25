@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YourAccountingTutor — iOS Design Mockups</title>
+  <title>YourAccountingTutor — iOS MVP Mockups</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-    .perspective-1000 {
-      perspective: 1000px;
+    :root {
+      --background: #F1F5F9;
+      --foreground: #0F172A;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --muted-foreground: #64748B;
+      --primary: #1B365D;
+      --primary-foreground: #FFFFFF;
     }
+    .perspective-1000 { perspective: 1000px; }
     .preserve-3d {
       transform-style: preserve-3d;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -17,13 +24,8 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-    .rotate-y-180 {
-      transform: rotateY(180deg);
-    }
-    .phone-scroll::-webkit-scrollbar {
-      width: 0px;
-      height: 0px;
-    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .phone-scroll::-webkit-scrollbar { width: 0; height: 0; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -33,76 +35,49 @@
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 class="text-xl font-bold tracking-tight text-[var(--foreground)]">
-            YourAccountingTutor — iOS UI &amp; Color Palette Mockups
-          </h1>
+          <h1 class="text-xl font-bold tracking-tight">YourAccountingTutor — iOS MVP Mockups</h1>
           <p class="text-sm text-[var(--muted-foreground)] mt-1">
-            Compare three color themes side-by-side. Tap any phone&rsquo;s bottom tabs, switch between Lesson List &amp; Reader, or tap a flashcard to flip it.
+            Matches the 2-tab MVP spec: <strong>Lessons</strong> (dynamic chapter reader), <strong>Flashcards</strong> (searchable A–Z / By Chapter title index &rarr; tap to open card), and <strong>Coming Soon</strong> placeholders for <strong>Practice</strong> and <strong>Progress</strong>.
           </p>
         </div>
 
-        <!-- Mode & Appearance Controls -->
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl border border-[var(--border)] p-1 bg-[var(--background)]" role="group" aria-label="Phone appearance">
-            <button id="btn-light" onclick="setAppearance('light')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-              Light iOS
-            </button>
-            <button id="btn-dark" onclick="setAppearance('dark')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-              Dark iOS
-            </button>
+          <div class="inline-flex rounded-xl border border-[var(--border)] p-1 bg-[var(--background)]">
+            <button id="btn-light" onclick="setAppearance('light')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Light iOS</button>
+            <button id="btn-dark" onclick="setAppearance('dark')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Dark iOS</button>
           </div>
-          <div class="inline-flex rounded-xl border border-[var(--border)] p-1 bg-[var(--background)]" role="group" aria-label="Lesson subview">
-            <button id="btn-curriculum" onclick="setLessonMode('curriculum')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-              Lesson List
-            </button>
-            <button id="btn-reader" onclick="setLessonMode('reader')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-              Lesson Reader
-            </button>
+          <div class="inline-flex rounded-xl border border-[var(--border)] p-1 bg-[var(--background)]">
+            <button id="btn-sample" onclick="setContentMode('sample')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">With 1 Sample Ch.</button>
+            <button id="btn-empty" onclick="setContentMode('empty')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Empty (Launch State)</button>
           </div>
         </div>
       </div>
 
-      <!-- Global Screen Sync Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--card-border)]">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-medium text-[var(--muted-foreground)] mr-1">Sync all phones to tab:</span>
-          <button onclick="setAllTabs('lessons')" data-sync-tab="lessons" class="sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] transition-colors">
-            1. Lessons
-          </button>
-          <button onclick="setAllTabs('flashcards')" data-sync-tab="flashcards" class="sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] transition-colors">
-            2. Flashcards
-          </button>
-          <button onclick="setAllTabs('practice')" data-sync-tab="practice" class="sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] transition-colors">
-            3. Practice
-          </button>
-          <button onclick="setAllTabs('progress')" data-sync-tab="progress" class="sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] transition-colors">
-            4. Progress
-          </button>
+          <button onclick="setAllTabs('lessons')" data-sync-tab="lessons" class="sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">1. Lessons</button>
+          <button onclick="setAllTabs('flashcards')" data-sync-tab="flashcards" class="sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">2. Flashcards</button>
+          <button onclick="setAllTabs('practice')" data-sync-tab="practice" class="sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">3. Practice</button>
+          <button onclick="setAllTabs('progress')" data-sync-tab="progress" class="sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">4. Progress</button>
         </div>
-        <span class="text-xs text-[var(--muted-foreground)]">
-          Tip: You can also tap tabs independently inside each phone.
-        </span>
+        <span class="text-xs text-[var(--muted-foreground)]">Try searching, switching By Chapter / A–Z, and tapping a flashcard title.</span>
+      </div>
+
+      <!-- Lessons 3-Level Drill-Down Jumper -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-[var(--muted-foreground)] mr-1">Lessons drill-down level:</span>
+          <button onclick="setAllLessonLevel('chapters')" data-lesson-level="chapters" class="lesson-lvl-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">1. Chapters List</button>
+          <button onclick="setAllLessonLevel('chapterDetail')" data-lesson-level="chapterDetail" class="lesson-lvl-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">2. Lessons in Ch. 5</button>
+          <button onclick="setAllLessonLevel('reader')" data-lesson-level="reader" class="lesson-lvl-btn px-3 py-1.5 rounded-lg text-xs font-semibold border">3. Lesson Reader</button>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">Each chapter breaks into bite-sized lessons so pages stay focused.</span>
       </div>
     </header>
 
     <!-- 3-Column Theme Comparison Grid -->
-    <section id="phones-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start">
-      <!-- Rendered dynamically by JS -->
-    </section>
-
-    <!-- Detailed Palette Swatch Reference -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
-      <div>
-        <h2 class="text-base font-bold text-[var(--foreground)]">Color System Breakdown</h2>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-          Every theme uses semantic accounting colors so Assets/Balanced states, Liabilities/Warnings, and Equity stay visually consistent across Light and Dark modes.
-        </p>
-      </div>
-      <div id="swatch-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Rendered dynamically by JS -->
-      </div>
-    </section>
-
+    <section id="phones-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start"></section>
   </div>
 
   <script>
@@ -111,556 +86,497 @@
         id: 'ledger',
         badge: 'Option A (Recommended)',
         name: 'Classic Ledger',
-        subtitle: 'Oxford Navy & Emerald — Crisp, academic, trustworthy',
-        bestFor: 'Students who want a clean, university-textbook & Wall Street feel with maximum readability.',
-        light: {
-          bg: '#F4F6FA',
-          card: '#FFFFFF',
-          cardAlt: '#EDF1F7',
-          border: '#DCE3EE',
-          text: '#101828',
-          muted: '#526075',
-          primary: '#1B365D',
-          primaryText: '#FFFFFF',
-          primarySoft: '#E6ECF5',
-          asset: '#0F8A55',
-          assetSoft: '#E5F6EE',
-          liability: '#D97706',
-          liabilitySoft: '#FEF3C7',
-          equity: '#4F46E5',
-          equitySoft: '#EEF2FF',
-          tabBg: 'rgba(255,255,255,0.94)'
-        },
-        dark: {
-          bg: '#0E1525',
-          card: '#182235',
-          cardAlt: '#212E46',
-          border: '#2A3955',
-          text: '#F1F5F9',
-          muted: '#94A3B8',
-          primary: '#5B8DEF',
-          primaryText: '#08101E',
-          primarySoft: '#1E3154',
-          asset: '#34D399',
-          assetSoft: '#11382B',
-          liability: '#FBBF24',
-          liabilitySoft: '#3B2B10',
-          equity: '#818CF8',
-          equitySoft: '#252652',
-          tabBg: 'rgba(24,34,53,0.95)'
-        }
+        subtitle: 'Oxford Navy & Emerald',
+        light: { bg:'#F4F6FA', card:'#FFFFFF', cardAlt:'#EDF1F7', border:'#DCE3EE', text:'#101828', muted:'#526075', primary:'#1B365D', primaryText:'#FFFFFF', primarySoft:'#E6ECF5', asset:'#0F8A55', assetSoft:'#E5F6EE', liability:'#D97706', liabilitySoft:'#FEF3C7', equity:'#4F46E5', equitySoft:'#EEF2FF', tabBg:'rgba(255,255,255,0.95)' },
+        dark:  { bg:'#0E1525', card:'#182235', cardAlt:'#212E46', border:'#2A3955', text:'#F1F5F9', muted:'#94A3B8', primary:'#5B8DEF', primaryText:'#08101E', primarySoft:'#1E3154', asset:'#34D399', assetSoft:'#11382B', liability:'#FBBF24', liabilitySoft:'#3B2B10', equity:'#818CF8', equitySoft:'#252652', tabBg:'rgba(24,34,53,0.95)' }
       },
       {
         id: 'paper',
         badge: 'Option B',
         name: 'Warm Paper & Ink',
-        subtitle: 'Forest Pine & Terracotta — Calm, low-glare study paper',
-        bestFor: 'Long late-night reading & flashcard sessions with gentle contrast inspired by physical ledger pads.',
-        light: {
-          bg: '#F9F6F0',
-          card: '#FFFFFF',
-          cardAlt: '#F2ECE1',
-          border: '#E4DCCE',
-          text: '#1F2421',
-          muted: '#615E57',
-          primary: '#1E4D3B',
-          primaryText: '#FFFFFF',
-          primarySoft: '#E4EFEA',
-          asset: '#257A57',
-          assetSoft: '#E6F4ED',
-          liability: '#C85A32',
-          liabilitySoft: '#FCECE6',
-          equity: '#9C6B16',
-          equitySoft: '#FBF3E0',
-          tabBg: 'rgba(255,255,255,0.94)'
-        },
-        dark: {
-          bg: '#161512',
-          card: '#22201C',
-          cardAlt: '#2C2924',
-          border: '#3A362E',
-          text: '#F4F1EA',
-          muted: '#A8A298',
-          primary: '#5EB892',
-          primaryText: '#0C1F17',
-          primarySoft: '#1A3429',
-          asset: '#4ADE80',
-          assetSoft: '#163522',
-          liability: '#F28B66',
-          liabilitySoft: '#3E2118',
-          equity: '#EAB308',
-          equitySoft: '#3A2E0F',
-          tabBg: 'rgba(34,32,28,0.95)'
-        }
+        subtitle: 'Forest Pine & Terracotta',
+        light: { bg:'#F9F6F0', card:'#FFFFFF', cardAlt:'#F2ECE1', border:'#E4DCCE', text:'#1F2421', muted:'#615E57', primary:'#1E4D3B', primaryText:'#FFFFFF', primarySoft:'#E4EFEA', asset:'#257A57', assetSoft:'#E6F4ED', liability:'#C85A32', liabilitySoft:'#FCECE6', equity:'#9C6B16', equitySoft:'#FBF3E0', tabBg:'rgba(255,255,255,0.95)' },
+        dark:  { bg:'#161512', card:'#22201C', cardAlt:'#2C2924', border:'#3A362E', text:'#F4F1EA', muted:'#A8A298', primary:'#5EB892', primaryText:'#0C1F17', primarySoft:'#1A3429', asset:'#4ADE80', assetSoft:'#163522', liability:'#F28B66', liabilitySoft:'#3E2118', equity:'#EAB308', equitySoft:'#3A2E0F', tabBg:'rgba(34,32,28,0.95)' }
       },
       {
         id: 'focus',
         badge: 'Option C',
         name: 'Modern Focus',
-        subtitle: 'Cobalt & Mint — Vibrant, high-contrast edtech energy',
-        bestFor: 'Fast flashcard drills and gamified daily streaks with bold color differentiation.',
-        light: {
-          bg: '#F3F6FC',
-          card: '#FFFFFF',
-          cardAlt: '#EAEFF9',
-          border: '#D9E2F2',
-          text: '#0F172A',
-          muted: '#475569',
-          primary: '#2563EB',
-          primaryText: '#FFFFFF',
-          primarySoft: '#E8F0FE',
-          asset: '#059669',
-          assetSoft: '#E2F8F0',
-          liability: '#E11D48',
-          liabilitySoft: '#FFE8EE',
-          equity: '#7C3AED',
-          equitySoft: '#F1EAFF',
-          tabBg: 'rgba(255,255,255,0.94)'
-        },
-        dark: {
-          bg: '#0B0E14',
-          card: '#151A25',
-          cardAlt: '#1E2534',
-          border: '#2A3347',
-          text: '#F8FAFC',
-          muted: '#94A3B8',
-          primary: '#60A5FA',
-          primaryText: '#071326',
-          primarySoft: '#1B2D4F',
-          asset: '#2DD4BF',
-          assetSoft: '#103532',
-          liability: '#FB7185',
-          liabilitySoft: '#3F1724',
-          equity: '#A78BFA',
-          equitySoft: '#2A1F4D',
-          tabBg: 'rgba(21,26,37,0.95)'
-        }
+        subtitle: 'Cobalt & Mint',
+        light: { bg:'#F3F6FC', card:'#FFFFFF', cardAlt:'#EAEFF9', border:'#D9E2F2', text:'#0F172A', muted:'#475569', primary:'#2563EB', primaryText:'#FFFFFF', primarySoft:'#E8F0FE', asset:'#059669', assetSoft:'#E2F8F0', liability:'#E11D48', liabilitySoft:'#FFE8EE', equity:'#7C3AED', equitySoft:'#F1EAFF', tabBg:'rgba(255,255,255,0.95)' },
+        dark:  { bg:'#0B0E14', card:'#151A25', cardAlt:'#1E2534', border:'#2A3347', text:'#F8FAFC', muted:'#94A3B8', primary:'#60A5FA', primaryText:'#071326', primarySoft:'#1B2D4F', asset:'#2DD4BF', assetSoft:'#103532', liability:'#FB7185', liabilitySoft:'#3F1724', equity:'#A78BFA', equitySoft:'#2A1F4D', tabBg:'rgba(21,26,37,0.95)' }
+      }
+    ];
+
+    const SAMPLE_CARDS = [
+      {
+        id: 'c1',
+        chapter: 5,
+        chapterTitle: 'Ch. 5: Accounting Equation',
+        title: 'Accounts Payable',
+        badge: 'Liability',
+        tone: 'liability',
+        normal: 'Credit',
+        statement: 'Balance Sheet',
+        front: 'Short-term amount owed to suppliers for goods or services purchased on credit.',
+        back: 'Increases with a Credit and decreases with a Debit when paid. Classified as a Current Liability.'
+      },
+      {
+        id: 'c2',
+        chapter: 5,
+        chapterTitle: 'Ch. 5: Accounting Equation',
+        title: 'Accounting Equation',
+        badge: 'Concept',
+        tone: 'primary',
+        normal: 'N/A',
+        statement: 'Balance Sheet',
+        front: 'Core identity that must remain in balance after every transaction.',
+        back: 'Assets = Liabilities + Stockholders\' Equity. Resources equal claims on those resources.'
+      },
+      {
+        id: 'c3',
+        chapter: 5,
+        chapterTitle: 'Ch. 5: Accounting Equation',
+        title: 'Cash',
+        badge: 'Asset',
+        tone: 'asset',
+        normal: 'Debit',
+        statement: 'Balance Sheet',
+        front: 'Most liquid economic resource controlled by the business.',
+        back: 'Current Asset with a normal Debit balance. Increases on the left side of the T-account.'
+      },
+      {
+        id: 'c4',
+        chapter: 5,
+        chapterTitle: 'Ch. 5: Accounting Equation',
+        title: 'Current Liabilities',
+        badge: 'Liability',
+        tone: 'liability',
+        normal: 'Credit',
+        statement: 'Balance Sheet',
+        front: 'Obligations a company expects to settle within one year or one operating cycle.',
+        back: 'Includes Accounts Payable, Unearned Revenue, Wages Payable, and short-term Notes Payable.'
+      },
+      {
+        id: 'c5',
+        chapter: 5,
+        chapterTitle: 'Ch. 5: Accounting Equation',
+        title: 'Unearned Revenue',
+        badge: 'Liability',
+        tone: 'liability',
+        normal: 'Credit',
+        statement: 'Balance Sheet',
+        front: 'Cash collected from a customer before goods or services are delivered.',
+        back: 'Not revenue yet! It is a liability until earned. Dr. Cash / Cr. Unearned Revenue.'
+      }
+    ];
+
+    const SAMPLE_LESSONS = [
+      {
+        id: '5.1',
+        title: 'Forms of Business & Users',
+        time: '3 min',
+        completed: true,
+        coreRule: 'Businesses operate as sole proprietorships, partnerships, or corporations. Accounting provides financial data to internal (managers) and external (investors, creditors) users.',
+        pitfall: 'Don’t mix up the owner’s personal finances with the business’s finances—always treat the business as its own separate entity.',
+        impact: { label: 'Entity Boundary', a: 'Business Cash', l: 'Business Debt', e: 'Owner Claim' },
+        entry: null
+      },
+      {
+        id: '5.2',
+        title: 'GAAP Principles',
+        time: '4 min',
+        completed: true,
+        coreRule: 'U.S. GAAP ensures financial statements are consistent and comparable. Key principles include Historical Cost, Objectivity, and Going Concern.',
+        pitfall: 'Under Historical Cost, you record assets at what you paid for them—not what you think you could sell them for today.',
+        impact: { label: 'Bought land for $80k (worth $95k)', a: '+$80,000 Land', l: '$0', e: 'Recorded at Cost' },
+        entry: null
+      },
+      {
+        id: '5.3',
+        title: 'The Accounting Equation',
+        time: '4 min',
+        completed: false,
+        coreRule: 'Every business transaction affects at least two accounts so that Assets = Liabilities + Stockholders’ Equity always stays in balance.',
+        pitfall: 'Credits do not always decrease an account—they increase Liabilities, Equity, and Revenue.',
+        impact: { label: 'Issued stock for $5,000 cash', a: '+$5,000', l: '$0', e: '+$5,000' },
+        entry: [
+          { account: 'Cash', debit: '5,000', credit: '—', color: 'asset' },
+          { account: 'Common Stock', debit: '—', credit: '5,000', color: 'equity', indent: true }
+        ]
+      },
+      {
+        id: '5.4',
+        title: 'The 4 Financial Statements',
+        time: '4 min',
+        completed: false,
+        coreRule: 'Financial results flow in order: Income Statement → Statement of Stockholders’ Equity → Balance Sheet → Statement of Cash Flows.',
+        pitfall: 'Net Income is calculated on the Income Statement first—it flows into Retained Earnings before the Balance Sheet can balance.',
+        impact: { label: 'Net Income ($2,400) flows to Equity', a: 'Cash / AR', l: '—', e: '+$2,400 RE' },
+        entry: null
       }
     ];
 
     const state = {
       appearance: 'light',
-      lessonMode: 'curriculum',
+      contentMode: 'sample',
       syncedTab: 'lessons',
-      phoneState: {
-        ledger: { tab: 'lessons', flipped: false, equationPicked: false },
-        paper: { tab: 'lessons', flipped: false, equationPicked: false },
-        focus: { tab: 'lessons', flipped: false, equationPicked: false }
+      syncedLessonLevel: 'chapters',
+      phones: {
+        ledger: { tab:'lessons', lessonLevel:'chapters',      selectedLessonId:'5.3', completedLessons:['5.1','5.2'], sort:'chapter', query:'', selectedCardId:null, flipped:false },
+        paper:  { tab:'lessons', lessonLevel:'chapterDetail', selectedLessonId:'5.3', completedLessons:['5.1','5.2'], sort:'alpha',   query:'', selectedCardId:null, flipped:false },
+        focus:  { tab:'lessons', lessonLevel:'reader',        selectedLessonId:'5.3', completedLessons:['5.1','5.2'], sort:'chapter', query:'', selectedCardId:null, flipped:false }
       }
     };
 
-    function icons(name, color = 'currentColor') {
+    function icons(name, color='currentColor') {
       const s = 18;
       switch (name) {
-        case 'lessons':
-          return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
-        case 'flashcards':
-          return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>`;
-        case 'practice':
-          return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>`;
-        case 'progress':
-          return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>`;
-        case 'flame':
-          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="${color}"><path d="M12 2c.5 4.2-3 6-3 10a4 4 0 0 0 8 0c0-2.7-1.4-4.7-2.5-6.2C17.8 7.5 20 10.6 20 14a8 8 0 1 1-16 0c0-4.4 3.5-7.8 8-12Z"/></svg>`;
-        case 'check':
-          return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>`;
-        case 'chevron':
-          return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
-        case 'flip':
-          return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>`;
+        case 'lessons': return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+        case 'flashcards': return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>`;
+        case 'practice': return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>`;
+        case 'progress': return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>`;
+        case 'search': return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+        case 'chevron': return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+        case 'check': return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>`;
+        case 'flip': return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>`;
+        case 'clock': return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
       }
       return '';
     }
 
-    function setAppearance(mode) {
-      state.appearance = mode;
+    function setAppearance(mode) { state.appearance = mode; render(); }
+    function setContentMode(mode) {
+      state.contentMode = mode;
+      Object.values(state.phones).forEach(ph => { ph.selectedCardId = null; ph.flipped = false; ph.lessonLevel = 'chapters'; });
       render();
     }
-
-    function setLessonMode(mode) {
-      state.lessonMode = mode;
-      setAllTabs('lessons');
-    }
-
     function setAllTabs(tab) {
       state.syncedTab = tab;
-      Object.keys(state.phoneState).forEach(id => {
-        state.phoneState[id].tab = tab;
-      });
+      Object.values(state.phones).forEach(ph => { ph.tab = tab; });
       render();
     }
-
-    function setPhoneTab(themeId, tab) {
-      state.phoneState[themeId].tab = tab;
+    function setAllLessonLevel(level) {
+      state.syncedTab = 'lessons';
+      state.syncedLessonLevel = level;
+      Object.values(state.phones).forEach(ph => { ph.tab = 'lessons'; ph.lessonLevel = level; });
       render();
     }
-
-    function toggleFlip(themeId) {
-      state.phoneState[themeId].flipped = !state.phoneState[themeId].flipped;
+    function setPhoneTab(id, tab) { state.phones[id].tab = tab; render(); }
+    function setLessonLevel(id, level) { state.phones[id].lessonLevel = level; render(); }
+    function openLesson(id, lessonId) { state.phones[id].selectedLessonId = lessonId; state.phones[id].lessonLevel = 'reader'; render(); }
+    function toggleLessonComplete(id, lessonId) {
+      const ph = state.phones[id];
+      if (ph.completedLessons.includes(lessonId)) {
+        ph.completedLessons = ph.completedLessons.filter(x => x !== lessonId);
+      } else {
+        ph.completedLessons = [...ph.completedLessons, lessonId];
+      }
       render();
     }
-
-    function toggleEquationCheck(themeId) {
-      state.phoneState[themeId].equationPicked = !state.phoneState[themeId].equationPicked;
+    function nextLesson(id, currentId) {
+      const idx = SAMPLE_LESSONS.findIndex(l => l.id === currentId);
+      const next = SAMPLE_LESSONS[idx + 1];
+      if (next) {
+        state.phones[id].selectedLessonId = next.id;
+      } else {
+        state.phones[id].lessonLevel = 'chapterDetail';
+      }
       render();
     }
+    function setSort(id, sort) { state.phones[id].sort = sort; render(); }
+    function setQuery(id, q) { state.phones[id].query = q; render(); }
+    function openCard(id, cardId) { state.phones[id].selectedCardId = cardId; state.phones[id].flipped = false; render(); }
+    function closeCard(id) { state.phones[id].selectedCardId = null; state.phones[id].flipped = false; render(); }
+    function toggleFlip(id) { state.phones[id].flipped = !state.phones[id].flipped; render(); }
 
-    function renderLessonsContent(theme, p) {
-      if (state.lessonMode === 'reader') {
+    function emptyState(p, title, desc) {
+      return `
+        <div class="h-full flex flex-col items-center justify-center text-center px-5 space-y-2.5">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:${p.primarySoft}">${icons('clock', p.primary)}</div>
+          <h4 class="text-base font-bold" style="color:${p.text}">${title}</h4>
+          <p class="text-xs leading-relaxed" style="color:${p.muted}">${desc}</p>
+        </div>
+      `;
+    }
+
+    function renderLessons(theme, p) {
+      if (state.contentMode === 'empty') {
+        return emptyState(p, 'Coming Soon', 'Lessons will appear here as chapters are added to Resources/Curriculum/.');
+      }
+      const ph = state.phones[theme.id];
+      const completedCount = ph.completedLessons.length;
+
+      // LEVEL 3: Bite-Sized Lesson Reader
+      if (ph.lessonLevel === 'reader') {
+        const lesson = SAMPLE_LESSONS.find(l => l.id === ph.selectedLessonId) || SAMPLE_LESSONS[2];
+        const isDone = ph.completedLessons.includes(lesson.id);
+        const idx = SAMPLE_LESSONS.findIndex(l => l.id === lesson.id);
+        const hasNext = idx < SAMPLE_LESSONS.length - 1;
+
         return `
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <button onclick="setLessonMode('curriculum')" class="text-xs font-semibold flex items-center gap-1" style="color:${p.primary}">
-                &lsaquo; Ch. 2: Analyzing Transactions
-              </button>
-              <span class="text-xs font-medium px-2 py-0.5 rounded-full" style="background:${p.primarySoft};color:${p.primary}">
-                2 of 4
-              </span>
+              <button onclick="setLessonLevel('${theme.id}', 'chapterDetail')" class="text-xs font-semibold flex items-center gap-0.5" style="color:${p.primary}">&lsaquo; Ch. 5 Lessons</button>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:${p.primarySoft};color:${p.primary}">${lesson.id} &bull; ${lesson.time}</span>
             </div>
 
             <div>
-              <h4 class="text-base font-bold leading-snug" style="color:${p.text}">Debits, Credits &amp; Journal Entries</h4>
-              <p class="text-xs mt-1 leading-relaxed" style="color:${p.muted}">
-                Every business transaction affects at least two accounts so that <strong style="color:${p.text}">Assets = Liabilities + Equity</strong> always stays in balance.
-              </p>
+              <h4 class="text-base font-bold leading-snug" style="color:${p.text}">${lesson.title}</h4>
+              <p class="text-xs mt-1 leading-relaxed" style="color:${p.muted}">${lesson.coreRule}</p>
             </div>
 
-            <!-- Equation Impact Strip -->
-            <div class="rounded-xl p-2.5 border" style="background:${p.card};border-color:${p.border}">
-              <div class="text-xs font-semibold mb-1.5" style="color:${p.muted}">Equation Impact: Issued stock for $5,000 cash</div>
-              <div class="grid grid-cols-3 gap-1.5 text-center">
-                <div class="rounded-lg py-1.5 px-1" style="background:${p.assetSoft}">
-                  <div class="text-xs font-bold" style="color:${p.asset}">Assets</div>
-                  <div class="text-xs font-mono font-bold" style="color:${p.asset}">+$5,000</div>
-                </div>
-                <div class="rounded-lg py-1.5 px-1" style="background:${p.cardAlt}">
-                  <div class="text-xs font-bold" style="color:${p.muted}">Liabilities</div>
-                  <div class="text-xs font-mono font-semibold" style="color:${p.muted}">$0</div>
-                </div>
-                <div class="rounded-lg py-1.5 px-1" style="background:${p.equitySoft}">
-                  <div class="text-xs font-bold" style="color:${p.equity}">Equity</div>
-                  <div class="text-xs font-mono font-bold" style="color:${p.equity}">+$5,000</div>
+            ${lesson.impact ? `
+              <div class="rounded-xl p-2.5 border" style="background:${p.card};border-color:${p.border}">
+                <div class="text-[11px] font-semibold mb-1.5" style="color:${p.muted}">${lesson.impact.label}</div>
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                  <div class="rounded-lg py-1.5 px-1" style="background:${p.assetSoft}"><div class="text-[10px] font-bold" style="color:${p.asset}">Assets</div><div class="text-[11px] font-mono font-bold" style="color:${p.asset}">${lesson.impact.a}</div></div>
+                  <div class="rounded-lg py-1.5 px-1" style="background:${p.cardAlt}"><div class="text-[10px] font-bold" style="color:${p.muted}">Liabilities</div><div class="text-[11px] font-mono" style="color:${p.muted}">${lesson.impact.l}</div></div>
+                  <div class="rounded-lg py-1.5 px-1" style="background:${p.equitySoft}"><div class="text-[10px] font-bold" style="color:${p.equity}">Equity</div><div class="text-[11px] font-mono font-bold" style="color:${p.equity}">${lesson.impact.e}</div></div>
                 </div>
               </div>
-            </div>
+            ` : ''}
 
-            <!-- Journal Entry Block -->
-            <div class="rounded-xl p-3 border" style="background:${p.card};border-color:${p.border}">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold uppercase tracking-wide" style="color:${p.primary}">General Journal</span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:${p.assetSoft};color:${p.asset}">Balanced</span>
+            ${lesson.entry ? `
+              <div class="rounded-xl p-3 border" style="background:${p.card};border-color:${p.border}">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wide" style="color:${p.primary}">Journal Entry</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background:${p.assetSoft};color:${p.asset}">Balanced</span>
+                </div>
+                <div class="grid grid-cols-12 text-[10px] font-semibold pb-1 border-b" style="color:${p.muted};border-color:${p.border}">
+                  <span class="col-span-6">Account</span><span class="col-span-3 text-right">Debit</span><span class="col-span-3 text-right">Credit</span>
+                </div>
+                ${lesson.entry.map(row => `
+                  <div class="grid grid-cols-12 text-xs py-1 font-medium" style="color:${p.text}">
+                    <span class="col-span-6 ${row.indent ? 'pl-3' : ''}">${row.account}</span>
+                    <span class="col-span-3 text-right font-mono" style="color:${row.debit !== '—' ? p[row.color] : p.muted}">${row.debit}</span>
+                    <span class="col-span-3 text-right font-mono" style="color:${row.credit !== '—' ? p[row.color] : p.muted}">${row.credit}</span>
+                  </div>
+                `).join('')}
               </div>
-              <div class="grid grid-cols-12 text-xs pb-1 border-b font-semibold" style="color:${p.muted};border-color:${p.border}">
-                <span class="col-span-6">Account</span>
-                <span class="col-span-3 text-right">Debit</span>
-                <span class="col-span-3 text-right">Credit</span>
-              </div>
-              <div class="grid grid-cols-12 text-xs py-1.5 items-center" style="color:${p.text}">
-                <span class="col-span-6 font-medium">Cash</span>
-                <span class="col-span-3 text-right font-mono font-semibold" style="color:${p.asset}">5,000</span>
-                <span class="col-span-3 text-right font-mono" style="color:${p.muted}">&mdash;</span>
-              </div>
-              <div class="grid grid-cols-12 text-xs py-1 items-center" style="color:${p.text}">
-                <span class="col-span-6 pl-3 font-medium">Common Stock</span>
-                <span class="col-span-3 text-right font-mono" style="color:${p.muted}">&mdash;</span>
-                <span class="col-span-3 text-right font-mono font-semibold" style="color:${p.equity}">5,000</span>
-              </div>
-            </div>
+            ` : ''}
 
-            <!-- Callout -->
             <div class="rounded-xl p-2.5 border-l-4" style="background:${p.liabilitySoft};border-color:${p.liability}">
-              <div class="text-xs font-bold" style="color:${p.liability}">Common Pitfall</div>
-              <div class="text-xs mt-0.5 leading-snug" style="color:${p.text}">
-                &ldquo;Credit&rdquo; does not always mean decrease—Credits <strong>increase</strong> Liabilities, Equity, and Revenues.
+              <div class="text-[11px] font-bold" style="color:${p.liability}">Common Pitfall</div>
+              <div class="text-xs mt-0.5 leading-snug" style="color:${p.text}">${lesson.pitfall}</div>
+            </div>
+
+            <!-- Action Footer: Mark Complete / Next Lesson -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="toggleLessonComplete('${theme.id}', '${lesson.id}')" class="py-2 rounded-xl text-xs font-bold border flex items-center justify-center gap-1"
+                      style="${isDone ? `background:${p.assetSoft};color:${p.asset};border-color:${p.asset}` : `background:${p.card};color:${p.text};border-color:${p.border}`}">
+                ${isDone ? icons('check', p.asset) + ' Completed' : 'Mark Complete'}
+              </button>
+              <button onclick="nextLesson('${theme.id}', '${lesson.id}')" class="py-2 rounded-xl text-xs font-bold"
+                      style="background:${p.primary};color:${p.primaryText}">
+                ${hasNext ? 'Next Lesson &rsaquo;' : 'Finish Ch. 5'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // LEVEL 2: Chapter Detail / Lesson List
+      if (ph.lessonLevel === 'chapterDetail') {
+        const pct = Math.round((completedCount / SAMPLE_LESSONS.length) * 100);
+        return `
+          <div class="space-y-3">
+            <button onclick="setLessonLevel('${theme.id}', 'chapters')" class="text-xs font-semibold flex items-center gap-0.5" style="color:${p.primary}">&lsaquo; All Chapters</button>
+
+            <div class="rounded-2xl p-3.5 border space-y-2" style="background:${p.card};border-color:${p.border}">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wide" style="color:${p.primary}">Chapter 5</span>
+                <span class="text-[11px] font-semibold" style="color:${p.asset}">${completedCount}/${SAMPLE_LESSONS.length} done</span>
+              </div>
+              <h4 class="text-sm font-bold leading-snug" style="color:${p.text}">Intro to Business Accounting &amp; The Accounting Equation</h4>
+              <p class="text-[11px] leading-relaxed" style="color:${p.muted}">4 bite-sized lessons &bull; 15 min total. Tap any lesson to read at your own pace.</p>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:${p.cardAlt}">
+                <div class="h-full rounded-full transition-all" style="width:${pct}%;background:${p.primary}"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              ${SAMPLE_LESSONS.map(l => {
+                const isDone = ph.completedLessons.includes(l.id);
+                return `
+                  <button onclick="openLesson('${theme.id}', '${l.id}')" class="w-full text-left rounded-xl p-3 border flex items-center justify-between gap-2 transition-colors"
+                          style="background:${p.card};border-color:${l.id === ph.selectedLessonId ? p.primary : p.border}">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0"
+                            style="${isDone ? `background:${p.assetSoft};color:${p.asset}` : `background:${p.primarySoft};color:${p.primary}`}">
+                        ${isDone ? icons('check', p.asset) : l.id}
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold truncate" style="color:${p.text}">${l.id} ${l.title}</div>
+                        <div class="text-[11px]" style="color:${p.muted}">${l.time} read ${isDone ? '&bull; Completed' : ''}</div>
+                      </div>
+                    </div>
+                    ${icons('chevron', p.muted)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // LEVEL 1: Chapters List (Default)
+      return `
+        <div class="space-y-3">
+          <div>
+            <div class="text-xs font-semibold" style="color:${p.primary}">Financial Accounting</div>
+            <h4 class="text-lg font-bold" style="color:${p.text}">Chapters</h4>
+          </div>
+
+          <!-- Chapter 5 Row (Interactive) -->
+          <button onclick="setLessonLevel('${theme.id}', 'chapterDetail')" class="w-full text-left rounded-2xl p-3.5 border space-y-2 transition-colors" style="background:${p.card};border-color:${p.primary}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5" style="background:${p.primary};color:${p.primaryText}">5</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold leading-snug" style="color:${p.text}">Intro to Business Accounting &amp; The Accounting Equation</div>
+                  <div class="text-[11px] mt-1" style="color:${p.muted}">4 Lessons &bull; 15 min &bull; ${completedCount}/4 completed</div>
+                </div>
+              </div>
+              ${icons('chevron', p.primary)}
+            </div>
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:${p.cardAlt}">
+              <div class="h-full rounded-full" style="width:${Math.round((completedCount/4)*100)}%;background:${p.asset}"></div>
+            </div>
+          </button>
+
+          <!-- Chapter 6 Preview Row -->
+          <div class="rounded-2xl p-3.5 border opacity-70" style="background:${p.card};border-color:${p.border}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0" style="background:${p.cardAlt};color:${p.muted}">6</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold truncate" style="color:${p.text}">Analyzing Transactions</div>
+                  <div class="text-[11px]" style="color:${p.muted}">Debits, Credits &amp; T-Accounts &bull; Coming Soon</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] px-1 leading-relaxed" style="color:${p.muted}">
+            Tap <strong>Chapter 5</strong> to drill into its 4 bite-sized lessons. New chapters appear automatically as JSON files are added.
+          </p>
+        </div>
+      `;
+    }
+
+    function toneColors(p, tone) {
+      if (tone === 'asset') return { fg: p.asset, bg: p.assetSoft };
+      if (tone === 'liability') return { fg: p.liability, bg: p.liabilitySoft };
+      return { fg: p.primary, bg: p.primarySoft };
+    }
+
+    function renderFlashcards(theme, p) {
+      if (state.contentMode === 'empty') {
+        return emptyState(p, 'Coming Soon', 'Flashcards will appear here as chapters are added to Resources/Curriculum/.');
+      }
+      const ph = state.phones[theme.id];
+
+      // Card Detail View (after tapping a title)
+      if (ph.selectedCardId) {
+        const card = SAMPLE_CARDS.find(c => c.id === ph.selectedCardId);
+        const tc = toneColors(p, card.tone);
+        return `
+          <div class="space-y-3">
+            <button onclick="closeCard('${theme.id}')" class="text-xs font-semibold flex items-center gap-1" style="color:${p.primary}">&lsaquo; Back to Flashcards</button>
+            <div>
+              <div class="text-xs font-medium" style="color:${p.muted}">${card.chapterTitle}</div>
+              <h4 class="text-lg font-bold" style="color:${p.text}">${card.title}</h4>
+            </div>
+            <div class="perspective-1000 cursor-pointer" onclick="toggleFlip('${theme.id}')">
+              <div class="relative w-full h-64 preserve-3d ${ph.flipped ? 'rotate-y-180' : ''}">
+                <!-- Front -->
+                <div class="absolute inset-0 backface-hidden rounded-2xl p-4 border flex flex-col justify-between shadow-sm" style="background:${p.card};border-color:${p.border}">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:${tc.bg};color:${tc.fg}">${card.badge}</span>
+                    <span class="text-xs flex items-center gap-1" style="color:${p.muted}">${icons('flip', p.muted)} Tap to flip</span>
+                  </div>
+                  <div class="text-center px-2">
+                    <div class="text-lg font-bold mb-2" style="color:${p.text}">${card.title}</div>
+                    <p class="text-xs leading-relaxed" style="color:${p.muted}">${card.front}</p>
+                  </div>
+                  <div class="text-center text-xs font-semibold" style="color:${p.primary}">Tap card to view details &rarr;</div>
+                </div>
+                <!-- Back -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl p-4 border flex flex-col justify-between shadow-sm" style="background:${p.card};border-color:${p.primary}">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:${tc.bg};color:${tc.fg}">${card.badge}</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:${p.equitySoft};color:${p.equity}">Normal: ${card.normal}</span>
+                  </div>
+                  <div class="text-center space-y-2">
+                    <div class="text-xs font-bold uppercase tracking-wide" style="color:${p.muted}">${card.statement}</div>
+                    <p class="text-xs leading-relaxed" style="color:${p.text}">${card.back}</p>
+                  </div>
+                  <div class="text-center text-xs font-medium" style="color:${p.muted}">Tap to flip back</div>
+                </div>
               </div>
             </div>
           </div>
         `;
       }
 
+      // Searchable List View (Default)
+      const q = ph.query.trim().toLowerCase();
+      let list = SAMPLE_CARDS.filter(c =>
+        !q || c.title.toLowerCase().includes(q) || c.badge.toLowerCase().includes(q) || c.front.toLowerCase().includes(q)
+      );
+      if (ph.sort === 'alpha') {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+      } else {
+        list = [...list].sort((a, b) => a.chapter - b.chapter || a.title.localeCompare(b.title));
+      }
+
+      const rowHTML = c => {
+        const tc = toneColors(p, c.tone);
+        return `
+          <button onclick="openCard('${theme.id}', '${c.id}')" class="w-full text-left rounded-xl px-3 py-2.5 border flex items-center justify-between gap-2 transition-colors" style="background:${p.card};border-color:${p.border}">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate" style="color:${p.text}">${c.title}</div>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="text-[11px] font-semibold px-1.5 py-0.2 rounded" style="background:${tc.bg};color:${tc.fg}">${c.badge}</span>
+                <span class="text-[11px]" style="color:${p.muted}">Ch. ${c.chapter}</span>
+              </div>
+            </div>
+            ${icons('chevron', p.muted)}
+          </button>
+        `;
+      };
+
       return `
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-xs font-semibold" style="color:${p.primary}">Unit 1: Accounting Cycle</div>
-              <h4 class="text-lg font-bold leading-tight" style="color:${p.text}">Lessons</h4>
-            </div>
-            <button onclick="setLessonMode('reader')" class="text-xs font-semibold px-2.5 py-1 rounded-lg" style="background:${p.primarySoft};color:${p.primary}">
-              Open Reader
-            </button>
-          </div>
-
-          <!-- Continue Learning Banner -->
-          <div onclick="setLessonMode('reader')" class="cursor-pointer rounded-2xl p-3.5 shadow-sm transition-transform active:scale-[0.99]" style="background:${p.primary};color:${p.primaryText}">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold opacity-90">Continue Chapter 2</span>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20">65%</span>
-            </div>
-            <div class="text-sm font-bold mt-1">Debits, Credits &amp; Journal Entries</div>
-            <div class="w-full h-1.5 rounded-full bg-white/25 mt-2.5 overflow-hidden">
-              <div class="h-full rounded-full bg-white w-2/3"></div>
-            </div>
-          </div>
-
-          <!-- Chapter List -->
-          <div class="space-y-2">
-            <div class="rounded-xl p-3 border flex items-center justify-between" style="background:${p.card};border-color:${p.border}">
-              <div class="min-w-0 pr-2">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style="background:${p.assetSoft}">${icons('check', p.asset)}</span>
-                  <span class="text-xs font-bold truncate" style="color:${p.text}">Ch 1: Accounting &amp; Business</span>
-                </div>
-                <p class="text-xs mt-0.5 pl-6" style="color:${p.muted}">4/4 lessons &bull; Accounting Equation</p>
-              </div>
-              ${icons('chevron', p.muted)}
-            </div>
-
-            <div onclick="setLessonMode('reader')" class="cursor-pointer rounded-xl p-3 border flex items-center justify-between" style="background:${p.card};border-color:${p.primary}">
-              <div class="min-w-0 pr-2">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0" style="background:${p.primarySoft};color:${p.primary}">2</span>
-                  <span class="text-xs font-bold truncate" style="color:${p.text}">Ch 2: Analyzing Transactions</span>
-                </div>
-                <p class="text-xs mt-0.5 pl-6" style="color:${p.muted}">2/4 lessons &bull; T-Accounts &amp; Posting</p>
-              </div>
-              ${icons('chevron', p.primary)}
-            </div>
-
-            <div class="rounded-xl p-3 border flex items-center justify-between" style="background:${p.card};border-color:${p.border}">
-              <div class="min-w-0 pr-2">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0" style="background:${p.cardAlt};color:${p.muted}">3</span>
-                  <span class="text-xs font-bold truncate" style="color:${p.text}">Ch 3: The Adjusting Process</span>
-                </div>
-                <p class="text-xs mt-0.5 pl-6" style="color:${p.muted}">0/5 lessons &bull; Accruals &amp; Deferrals</p>
-              </div>
-              ${icons('chevron', p.muted)}
-            </div>
-
-            <div class="rounded-xl p-3 border flex items-center justify-between" style="background:${p.card};border-color:${p.border}">
-              <div class="min-w-0 pr-2">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0" style="background:${p.cardAlt};color:${p.muted}">4</span>
-                  <span class="text-xs font-bold truncate" style="color:${p.text}">Ch 4: Completing the Cycle</span>
-                </div>
-                <p class="text-xs mt-0.5 pl-6" style="color:${p.muted}">0/4 lessons &bull; Closing Entries</p>
-              </div>
-              ${icons('chevron', p.muted)}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderFlashcardsContent(theme, p) {
-      const flipped = state.phoneState[theme.id].flipped;
-      return `
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-xs font-semibold" style="color:${p.primary}">Ch 3 &bull; Adjusting Process</div>
-              <h4 class="text-base font-bold" style="color:${p.text}">Due Today: 12 Cards</h4>
-            </div>
-            <span class="text-xs font-mono font-semibold px-2 py-1 rounded-lg" style="background:${p.cardAlt};color:${p.text}">4 / 12</span>
-          </div>
-
-          <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:${p.cardAlt}">
-            <div class="h-full rounded-full w-1/3" style="background:${p.primary}"></div>
-          </div>
-
-          <!-- 3D Flip Card -->
-          <div class="perspective-1000 cursor-pointer" onclick="toggleFlip('${theme.id}')">
-            <div class="relative w-full h-56 preserve-3d ${flipped ? 'rotate-y-180' : ''}">
-              <!-- Front -->
-              <div class="absolute inset-0 backface-hidden rounded-2xl p-4 border flex flex-col justify-between shadow-sm" style="background:${p.card};border-color:${p.border}">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:${p.primarySoft};color:${p.primary}">
-                    Classification Card
-                  </span>
-                  <span class="text-xs flex items-center gap-1" style="color:${p.muted}">
-                    ${icons('flip', p.muted)} Tap to flip
-                  </span>
-                </div>
-                <div class="text-center px-2">
-                  <div class="text-xs font-medium mb-1" style="color:${p.muted}">Account Name</div>
-                  <div class="text-xl font-bold" style="color:${p.text}">Unearned Revenue</div>
-                  <p class="text-xs mt-2" style="color:${p.muted}">Cash received from a customer before services are performed.</p>
-                </div>
-                <div class="text-center text-xs font-medium" style="color:${p.primary}">
-                  What type of account &amp; normal balance?
-                </div>
-              </div>
-
-              <!-- Back -->
-              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl p-4 border flex flex-col justify-between shadow-sm" style="background:${p.card};border-color:${p.primary}">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:${p.liabilitySoft};color:${p.liability}">
-                    Liability
-                  </span>
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background:${p.equitySoft};color:${p.equity}">
-                    Normal: Credit
-                  </span>
-                </div>
-                <div class="space-y-2 text-center">
-                  <div class="text-sm font-bold" style="color:${p.text}">Balance Sheet &bull; Current Liability</div>
-                  <p class="text-xs leading-relaxed" style="color:${p.muted}">
-                    Until you earn it, you owe the service or a refund. Increases with a <strong style="color:${p.text}">Credit</strong>.
-                  </p>
-                </div>
-                <div class="rounded-lg p-2 text-xs font-mono text-center" style="background:${p.cardAlt};color:${p.text}">
-                  Dr. Cash &nbsp;/&nbsp; Cr. Unearned Revenue
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- SM-2 Confidence Buttons -->
-          <div class="grid grid-cols-4 gap-1.5 pt-1">
-            <button onclick="toggleFlip('${theme.id}')" class="rounded-xl py-2 px-1 text-center border" style="background:${p.liabilitySoft};border-color:transparent">
-              <div class="text-xs font-bold" style="color:${p.liability}">Again</div>
-              <div class="text-xs opacity-80" style="color:${p.liability}">1m</div>
-            </button>
-            <button onclick="toggleFlip('${theme.id}')" class="rounded-xl py-2 px-1 text-center border" style="background:${p.cardAlt};border-color:${p.border}">
-              <div class="text-xs font-bold" style="color:${p.text}">Hard</div>
-              <div class="text-xs" style="color:${p.muted}">12h</div>
-            </button>
-            <button onclick="toggleFlip('${theme.id}')" class="rounded-xl py-2 px-1 text-center border" style="background:${p.primarySoft};border-color:transparent">
-              <div class="text-xs font-bold" style="color:${p.primary}">Good</div>
-              <div class="text-xs" style="color:${p.primary}">1d</div>
-            </button>
-            <button onclick="toggleFlip('${theme.id}')" class="rounded-xl py-2 px-1 text-center border" style="background:${p.assetSoft};border-color:transparent">
-              <div class="text-xs font-bold" style="color:${p.asset}">Easy</div>
-              <div class="text-xs" style="color:${p.asset}">4d</div>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderPracticeContent(theme, p) {
-      const picked = state.phoneState[theme.id].equationPicked;
-      return `
-        <div class="space-y-3">
+        <div class="space-y-2.5">
           <div>
-            <div class="text-xs font-semibold" style="color:${p.primary}">Interactive Drill</div>
-            <h4 class="text-base font-bold" style="color:${p.text}">Equation &amp; Normal Balance</h4>
+            <div class="text-xs font-semibold" style="color:${p.primary}">Reference Index</div>
+            <h4 class="text-lg font-bold" style="color:${p.text}">Flashcards</h4>
           </div>
 
-          <div class="rounded-2xl p-3.5 border space-y-2.5" style="background:${p.card};border-color:${p.border}">
-            <div class="text-xs font-semibold" style="color:${p.muted}">Scenario 3 of 8</div>
-            <p class="text-sm font-semibold leading-snug" style="color:${p.text}">
-              Purchased $1,800 of office supplies <span class="underline">on account</span> (to be paid next month).
-            </p>
-            <div class="grid grid-cols-3 gap-1.5 pt-1 text-center">
-              <div class="rounded-xl p-2 border" style="background:${picked ? p.assetSoft : p.cardAlt};border-color:${picked ? p.asset : p.border}">
-                <div class="text-xs font-bold" style="color:${picked ? p.asset : p.text}">Assets</div>
-                <div class="text-xs font-mono font-bold mt-0.5" style="color:${picked ? p.asset : p.muted}">
-                  ${picked ? '+$1,800' : '?'}
-                </div>
-              </div>
-              <div class="rounded-xl p-2 border" style="background:${picked ? p.liabilitySoft : p.cardAlt};border-color:${picked ? p.liability : p.border}">
-                <div class="text-xs font-bold" style="color:${picked ? p.liability : p.text}">Liabilities</div>
-                <div class="text-xs font-mono font-bold mt-0.5" style="color:${picked ? p.liability : p.muted}">
-                  ${picked ? '+$1,800' : '?'}
-                </div>
-              </div>
-              <div class="rounded-xl p-2 border" style="background:${p.cardAlt};border-color:${p.border}">
-                <div class="text-xs font-bold" style="color:${p.text}">Equity</div>
-                <div class="text-xs font-mono font-bold mt-0.5" style="color:${p.muted}">
-                  ${picked ? '$0' : '?'}
-                </div>
-              </div>
-            </div>
-            <button onclick="toggleEquationCheck('${theme.id}')" class="w-full py-2 rounded-xl text-xs font-bold transition-opacity" style="background:${p.primary};color:${p.primaryText}">
-              ${picked ? 'Reset Drill' : 'Check Answer'}
+          <!-- Search Bar -->
+          <div class="flex items-center gap-2 rounded-xl px-2.5 py-1.5 border" style="background:${p.card};border-color:${p.border}">
+            ${icons('search', p.muted)}
+            <input type="text" value="${ph.query}" oninput="setQuery('${theme.id}', this.value)" placeholder="Search cards (e.g. Liabilities)..."
+                   class="w-full bg-transparent text-xs outline-none" style="color:${p.text}" />
+          </div>
+
+          <!-- Sort Toggle: By Chapter / A–Z -->
+          <div class="grid grid-cols-2 rounded-lg p-0.5 border" style="background:${p.cardAlt};border-color:${p.border}">
+            <button onclick="setSort('${theme.id}', 'chapter')" class="py-1 rounded-md text-xs font-semibold"
+                    style="${ph.sort==='chapter' ? `background:${p.card};color:${p.primary};box-shadow:0 1px 2px rgba(0,0,0,0.08)` : `color:${p.muted}`}">
+              By Chapter
             </button>
-            ${picked ? `
-              <div class="rounded-xl p-2 text-xs" style="background:${p.assetSoft};color:${p.asset}">
-                <strong>Balanced!</strong> Supplies (+Asset) and Accounts Payable (+Liability) both increase by $1,800.
-              </div>
-            ` : ''}
+            <button onclick="setSort('${theme.id}', 'alpha')" class="py-1 rounded-md text-xs font-semibold"
+                    style="${ph.sort==='alpha' ? `background:${p.card};color:${p.primary};box-shadow:0 1px 2px rgba(0,0,0,0.08)` : `color:${p.muted}`}">
+              A–Z
+            </button>
           </div>
 
-          <!-- Other Practice Modes -->
-          <div class="rounded-xl p-3 border flex items-center justify-between" style="background:${p.card};border-color:${p.border}">
-            <div>
-              <div class="text-xs font-bold" style="color:${p.text}">Normal Balance Speed Blitz</div>
-              <div class="text-xs" style="color:${p.muted}">10 rapid-fire Debit/Credit questions</div>
-            </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg" style="background:${p.primarySoft};color:${p.primary}">Start</span>
-          </div>
-        </div>
-      `;
-    }
+          ${ph.sort === 'chapter' && list.length ? `<div class="text-[11px] font-bold uppercase tracking-wide pt-1 px-0.5" style="color:${p.muted}">Ch. 5: Accounting Equation</div>` : ''}
 
-    function renderProgressContent(theme, p) {
-      return `
-        <div class="space-y-3">
-          <div>
-            <div class="text-xs font-semibold" style="color:${p.primary}">Your Mastery</div>
-            <h4 class="text-lg font-bold" style="color:${p.text}">Study Progress</h4>
-          </div>
-
-          <!-- Streak & Daily Goal -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="rounded-2xl p-3 border" style="background:${p.card};border-color:${p.border}">
-              <div class="flex items-center gap-1.5 text-xs font-semibold" style="color:${p.liability}">
-                ${icons('flame', p.liability)} Streak
-              </div>
-              <div class="text-2xl font-bold mt-1" style="color:${p.text}">7 Days</div>
-              <div class="text-xs" style="color:${p.muted}">Best: 14 days</div>
-            </div>
-            <div class="rounded-2xl p-3 border" style="background:${p.card};border-color:${p.border}">
-              <div class="text-xs font-semibold" style="color:${p.asset}">Daily Cards</div>
-              <div class="text-2xl font-bold mt-1 font-mono" style="color:${p.text}">16<span class="text-sm font-normal" style="color:${p.muted}">/20</span></div>
-              <div class="w-full h-1.5 rounded-full mt-1.5 overflow-hidden" style="background:${p.cardAlt}">
-                <div class="h-full rounded-full w-4/5" style="background:${p.asset}"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Chapter Mastery Breakdown -->
-          <div class="rounded-2xl p-3.5 border space-y-2.5" style="background:${p.card};border-color:${p.border}">
-            <div class="text-xs font-bold" style="color:${p.text}">Unit 1 Mastery</div>
-
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span style="color:${p.text}">Ch 1: Accounting &amp; Business</span>
-                <span class="font-mono font-semibold" style="color:${p.asset}">94%</span>
-              </div>
-              <div class="w-full h-2 rounded-full overflow-hidden" style="background:${p.cardAlt}">
-                <div class="h-full rounded-full w-[94%]" style="background:${p.asset}"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span style="color:${p.text}">Ch 2: Analyzing Transactions</span>
-                <span class="font-mono font-semibold" style="color:${p.primary}">68%</span>
-              </div>
-              <div class="w-full h-2 rounded-full overflow-hidden" style="background:${p.cardAlt}">
-                <div class="h-full rounded-full w-[68%]" style="background:${p.primary}"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span style="color:${p.text}">Ch 3: Adjusting Entries</span>
-                <span class="font-mono font-semibold" style="color:${p.liability}">35%</span>
-              </div>
-              <div class="w-full h-2 rounded-full overflow-hidden" style="background:${p.cardAlt}">
-                <div class="h-full rounded-full w-[35%]" style="background:${p.liability}"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Focus Recommendation -->
-          <div onclick="setPhoneTab('${theme.id}','flashcards')" class="cursor-pointer rounded-xl p-3 border flex items-center justify-between" style="background:${p.liabilitySoft};border-color:${p.liability}">
-            <div>
-              <div class="text-xs font-bold" style="color:${p.liability}">Needs Review: Adjusting Entries</div>
-              <div class="text-xs" style="color:${p.text}">Tap to drill 8 weak cards</div>
-            </div>
-            ${icons('chevron', p.liability)}
+          <div class="space-y-1.5">
+            ${list.length ? list.map(rowHTML).join('') : `<div class="text-center text-xs py-6" style="color:${p.muted}">No cards match "${ph.query}"</div>`}
           </div>
         </div>
       `;
@@ -668,136 +584,73 @@
 
     function renderPhone(theme) {
       const p = theme[state.appearance];
-      const activeTab = state.phoneState[theme.id].tab;
+      const activeTab = state.phones[theme.id].tab;
 
       let screenHTML = '';
-      if (activeTab === 'lessons') screenHTML = renderLessonsContent(theme, p);
-      if (activeTab === 'flashcards') screenHTML = renderFlashcardsContent(theme, p);
-      if (activeTab === 'practice') screenHTML = renderPracticeContent(theme, p);
-      if (activeTab === 'progress') screenHTML = renderProgressContent(theme, p);
+      if (activeTab === 'lessons') screenHTML = renderLessons(theme, p);
+      if (activeTab === 'flashcards') screenHTML = renderFlashcards(theme, p);
+      if (activeTab === 'practice') screenHTML = emptyState(p, 'Coming Soon', 'Random flashcard quizzes, drills, and practice labs will be added in a future update.');
+      if (activeTab === 'progress') screenHTML = emptyState(p, 'Coming Soon', 'Study streaks and mastery analytics will be added in a future update.');
 
       const tabs = [
-        { id: 'lessons', label: 'Lessons' },
-        { id: 'flashcards', label: 'Flashcards' },
-        { id: 'practice', label: 'Practice' },
-        { id: 'progress', label: 'Progress' }
+        { id:'lessons', label:'Lessons' },
+        { id:'flashcards', label:'Flashcards' },
+        { id:'practice', label:'Practice' },
+        { id:'progress', label:'Progress' }
       ];
 
       return `
         <article class="flex flex-col items-center space-y-3">
-          <!-- Theme Label -->
-          <div class="w-full max-w-[340px] flex items-start justify-between gap-2 px-1">
-            <div>
-              <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] mb-1">
-                ${theme.badge}
-              </span>
-              <h3 class="text-base font-bold text-[var(--foreground)]">${theme.name}</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">${theme.subtitle}</p>
-            </div>
+          <div class="w-full max-w-[340px] px-1">
+            <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] mb-1">${theme.badge}</span>
+            <h3 class="text-base font-bold">${theme.name}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${theme.subtitle}</p>
           </div>
-
-          <!-- iPhone Frame -->
-          <div class="w-full max-w-[340px] rounded-[40px] p-2.5 shadow-xl border-4 transition-colors"
-               style="background:${state.appearance === 'dark' ? '#090B0F' : '#1E2430'};border-color:${state.appearance === 'dark' ? '#2A3140' : '#323A4A'}">
+          <div class="w-full max-w-[340px] rounded-[40px] p-2.5 shadow-xl border-4"
+               style="background:${state.appearance==='dark'?'#090B0F':'#1E2430'};border-color:${state.appearance==='dark'?'#2A3140':'#323A4A'}">
             <div class="rounded-[31px] overflow-hidden flex flex-col h-[600px] border" style="background:${p.bg};border-color:${p.border}">
-
-              <!-- iOS Status Bar + Dynamic Island -->
               <div class="px-5 pt-2.5 pb-1.5 flex items-center justify-between shrink-0" style="color:${p.text}">
                 <span class="text-xs font-semibold">9:41</span>
                 <div class="w-20 h-5 rounded-full bg-black"></div>
                 <span class="text-xs font-semibold">5G</span>
               </div>
-
-              <!-- Scrollable Screen Content -->
-              <div class="flex-1 overflow-y-auto phone-scroll px-4 py-2">
-                ${screenHTML}
-              </div>
-
-              <!-- iOS Bottom Tab Bar -->
+              <div class="flex-1 overflow-y-auto phone-scroll px-4 py-2">${screenHTML}</div>
               <nav class="shrink-0 border-t px-2 pt-2 pb-4 grid grid-cols-4 gap-1 backdrop-blur"
-                   style="background:${p.tabBg};border-color:${p.border}" aria-label="${theme.name} bottom navigation">
+                   style="background:${p.tabBg};border-color:${p.border}">
                 ${tabs.map(t => {
                   const isActive = activeTab === t.id;
                   const col = isActive ? p.primary : p.muted;
-                  return `
-                    <button onclick="setPhoneTab('${theme.id}', '${t.id}')"
-                            class="flex flex-col items-center justify-center gap-0.5 py-0.5 rounded-lg transition-transform active:scale-95">
-                      ${icons(t.id, col)}
-                      <span class="text-xs font-${isActive ? 'bold' : 'medium'}" style="color:${col}">${t.label}</span>
-                    </button>
-                  `;
+                  return `<button onclick="setPhoneTab('${theme.id}','${t.id}')" class="flex flex-col items-center gap-0.5 py-0.5">
+                    ${icons(t.id, col)}<span class="text-xs font-${isActive?'bold':'medium'}" style="color:${col}">${t.label}</span>
+                  </button>`;
                 }).join('')}
               </nav>
-
             </div>
           </div>
         </article>
       `;
     }
 
-    function renderSwatches() {
-      return THEMES.map(theme => {
-        const p = theme[state.appearance];
-        const swatches = [
-          { label: 'Primary', hex: p.primary },
-          { label: 'Assets / Balanced', hex: p.asset },
-          { label: 'Liabilities / Review', hex: p.liability },
-          { label: 'Equity / Accent', hex: p.equity },
-          { label: 'Canvas', hex: p.bg },
-          { label: 'Card Surface', hex: p.card }
-        ];
-        return `
-          <div class="rounded-xl p-4 border border-[var(--border)] bg-[var(--background)] space-y-3">
-            <div>
-              <div class="text-sm font-bold text-[var(--foreground)]">${theme.name}</div>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${theme.bestFor}</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              ${swatches.map(sw => `
-                <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-md border border-[var(--border)] shrink-0" style="background:${sw.hex}"></span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-medium text-[var(--foreground)] truncate">${sw.label}</div>
-                    <div class="text-xs font-mono text-[var(--muted-foreground)]">${sw.hex}</div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
     function updateControlStyles() {
-      const btnLight = document.getElementById('btn-light');
-      const btnDark = document.getElementById('btn-dark');
-      const btnCur = document.getElementById('btn-curriculum');
-      const btnRead = document.getElementById('btn-reader');
-
-      const activeCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
-      const idleCls = 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-
-      btnLight.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.appearance === 'light' ? activeCls : idleCls}`;
-      btnDark.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.appearance === 'dark' ? activeCls : idleCls}`;
-      btnCur.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.lessonMode === 'curriculum' ? activeCls : idleCls}`;
-      btnRead.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.lessonMode === 'reader' ? activeCls : idleCls}`;
-
-      document.querySelectorAll('.sync-btn').forEach(btn => {
-        const isCurrent = btn.dataset.syncTab === state.syncedTab;
-        btn.className = `sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-          isCurrent
-            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
-            : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'
-        }`;
+      const on = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const off = 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      document.getElementById('btn-light').className = `px-3 py-1.5 rounded-lg text-xs font-semibold ${state.appearance==='light'?on:off}`;
+      document.getElementById('btn-dark').className = `px-3 py-1.5 rounded-lg text-xs font-semibold ${state.appearance==='dark'?on:off}`;
+      document.getElementById('btn-sample').className = `px-3 py-1.5 rounded-lg text-xs font-semibold ${state.contentMode==='sample'?on:off}`;
+      document.getElementById('btn-empty').className = `px-3 py-1.5 rounded-lg text-xs font-semibold ${state.contentMode==='empty'?on:off}`;
+      document.querySelectorAll('.sync-btn').forEach(b => {
+        b.className = `sync-btn px-3 py-1.5 rounded-lg text-xs font-semibold border ${b.dataset.syncTab===state.syncedTab ? on+' border-transparent' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}`;
+      });
+      document.querySelectorAll('.lesson-lvl-btn').forEach(b => {
+        const active = state.syncedTab === 'lessons' && b.dataset.lessonLevel === state.syncedLessonLevel;
+        b.className = `lesson-lvl-btn px-3 py-1.5 rounded-lg text-xs font-semibold border ${active ? on+' border-transparent' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'}`;
       });
     }
 
     function render() {
       updateControlStyles();
       document.getElementById('phones-grid').innerHTML = THEMES.map(renderPhone).join('');
-      document.getElementById('swatch-cards').innerHTML = renderSwatches();
     }
-
     render();
   </script>
 </body>
