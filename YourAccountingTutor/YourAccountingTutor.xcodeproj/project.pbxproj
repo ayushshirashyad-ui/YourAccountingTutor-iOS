@@ -1,0 +1,441 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		153F75516743F0634D0DD851 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 401657A2B41B10A022FA0D55 /* RootTabView.swift */; };
+		BF479ACFBABEAD4CA836E428 /* YourAccountingTutorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8061EE7C457066B411625D0B /* YourAccountingTutorApp.swift */; };
+		EEE80AF39F9A32EB3580CD10 /* EquationImpactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D826F8A31BFB6B4459EC04 /* EquationImpactView.swift */; };
+		22DF3783B303F3E378FF8BA4 /* JournalEntryTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB5792A3F582C52996250FAA /* JournalEntryTableView.swift */; };
+		092516A12EDECBE79306EF59 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B838EFC87F9E744C9D814BD0 /* Theme.swift */; };
+		B5EE3996D067A2B3F9BE9A95 /* FlashcardDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46D1C24EB7C5189FF16066B /* FlashcardDetailView.swift */; };
+		50DDA2B91EC892EA490C91C2 /* FlashcardsHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE820A7AAEA0C102A6AA3AB /* FlashcardsHomeView.swift */; };
+		7D86F110A082FC6D14181B47 /* ChapterLessonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B80B422624D6DDD0487AC02 /* ChapterLessonsView.swift */; };
+		BCEEFF334B644E9A1F3CF4F3 /* LessonReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72FE2358493C23DEBEB98A21 /* LessonReaderView.swift */; };
+		1CB9E34E7E6937EDF6E710DD /* LessonsHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121B61E1AD85F121EF6E5D62 /* LessonsHomeView.swift */; };
+		7042D100079AA07F3AC9B2B0 /* PracticeComingSoonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D5CDCDFE4DDAE4FD7F4D435 /* PracticeComingSoonView.swift */; };
+		03D740CC6419977572A2F3DC /* ProgressComingSoonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9269D16CD1D178334436EF0E /* ProgressComingSoonView.swift */; };
+		58960E5D3A149DCAB8456F7D /* ContentModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050686657C956B71CF529551 /* ContentModels.swift */; };
+		0714DAF765378F69B59EFAAA /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA97A58AC0ADCE69C5016FD1 /* PersistenceModels.swift */; };
+		DDA6205EC5D12A31ECB0556E /* AccountingValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0873AD42A497523A0E9EDC /* AccountingValidator.swift */; };
+		5CDCAF87AC870E4AB70A058B /* ContentLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51542D021DEB9280B0F9846F /* ContentLoader.swift */; };
+		BAD3B2F08A0AA1CB9E0CD2BD /* AccountingValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E2C1153F3BAAC4A610E01D /* AccountingValidatorTests.swift */; };
+		EAB89BD8EACC11AA4EDDE524 /* ContentIntegrityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF105C971C90437CE1651E73 /* ContentIntegrityTests.swift */; };
+		B9600CAE3852D9ECD03B826B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 953C73B9C09E35A59E2292EC /* Assets.xcassets */; };
+		C3359E4F1F5F523F82FCFB8D /* Curriculum in Resources */ = {isa = PBXBuildFile; fileRef = 2EBFFC52561EE566B2ACB7AF /* Curriculum */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3D8C663C63FCD7CE4CE6B99A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 16EEAF57BAFC2A41CAB7C99A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C9F45524962D088FBA96DA08;
+			remoteInfo = YourAccountingTutor;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		401657A2B41B10A022FA0D55 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RootTabView.swift"; path = "App/RootTabView.swift"; sourceTree = "<group>"; };
+		8061EE7C457066B411625D0B /* YourAccountingTutorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "YourAccountingTutorApp.swift"; path = "App/YourAccountingTutorApp.swift"; sourceTree = "<group>"; };
+		A2D826F8A31BFB6B4459EC04 /* EquationImpactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EquationImpactView.swift"; path = "DesignSystem/Components/EquationImpactView.swift"; sourceTree = "<group>"; };
+		DB5792A3F582C52996250FAA /* JournalEntryTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JournalEntryTableView.swift"; path = "DesignSystem/Components/JournalEntryTableView.swift"; sourceTree = "<group>"; };
+		B838EFC87F9E744C9D814BD0 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Theme.swift"; path = "DesignSystem/Theme.swift"; sourceTree = "<group>"; };
+		D46D1C24EB7C5189FF16066B /* FlashcardDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FlashcardDetailView.swift"; path = "Features/Flashcards/FlashcardDetailView.swift"; sourceTree = "<group>"; };
+		5EE820A7AAEA0C102A6AA3AB /* FlashcardsHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FlashcardsHomeView.swift"; path = "Features/Flashcards/FlashcardsHomeView.swift"; sourceTree = "<group>"; };
+		0B80B422624D6DDD0487AC02 /* ChapterLessonsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChapterLessonsView.swift"; path = "Features/Lessons/ChapterLessonsView.swift"; sourceTree = "<group>"; };
+		72FE2358493C23DEBEB98A21 /* LessonReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LessonReaderView.swift"; path = "Features/Lessons/LessonReaderView.swift"; sourceTree = "<group>"; };
+		121B61E1AD85F121EF6E5D62 /* LessonsHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LessonsHomeView.swift"; path = "Features/Lessons/LessonsHomeView.swift"; sourceTree = "<group>"; };
+		2D5CDCDFE4DDAE4FD7F4D435 /* PracticeComingSoonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PracticeComingSoonView.swift"; path = "Features/Practice/PracticeComingSoonView.swift"; sourceTree = "<group>"; };
+		9269D16CD1D178334436EF0E /* ProgressComingSoonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProgressComingSoonView.swift"; path = "Features/Progress/ProgressComingSoonView.swift"; sourceTree = "<group>"; };
+		050686657C956B71CF529551 /* ContentModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentModels.swift"; path = "Models/ContentModels.swift"; sourceTree = "<group>"; };
+		CA97A58AC0ADCE69C5016FD1 /* PersistenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PersistenceModels.swift"; path = "Models/PersistenceModels.swift"; sourceTree = "<group>"; };
+		9B0873AD42A497523A0E9EDC /* AccountingValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AccountingValidator.swift"; path = "Services/AccountingValidator.swift"; sourceTree = "<group>"; };
+		51542D021DEB9280B0F9846F /* ContentLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentLoader.swift"; path = "Services/ContentLoader.swift"; sourceTree = "<group>"; };
+		63E2C1153F3BAAC4A610E01D /* AccountingValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AccountingValidatorTests.swift"; path = "Tests/YourAccountingTutorTests/AccountingValidatorTests.swift"; sourceTree = "<group>"; };
+		FF105C971C90437CE1651E73 /* ContentIntegrityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentIntegrityTests.swift"; path = "Tests/YourAccountingTutorTests/ContentIntegrityTests.swift"; sourceTree = "<group>"; };
+		953C73B9C09E35A59E2292EC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Resources/Assets.xcassets"; sourceTree = "<group>"; };
+		2EBFFC52561EE566B2ACB7AF /* Curriculum */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Curriculum"; path = "Resources/Curriculum"; sourceTree = "<group>"; };
+		D9730C12B890D116AC692E1F /* YourAccountingTutor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YourAccountingTutor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D4AAB62B5A869C705C2697C1 /* YourAccountingTutorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YourAccountingTutorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DB052A693DFA083C97CFD78C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B34FE35FE61A97159588B077 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3C9D7F1ECE6B1C2C05B9A223 = {
+			isa = PBXGroup;
+			children = (
+				FDBDEEC77EA1DB023A30F615 /* App Sources */,
+				616A58DA5262901E63F04149 /* Tests */,
+				5ADE8A4128725EB9150C196B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FDBDEEC77EA1DB023A30F615 /* App Sources */ = {
+			isa = PBXGroup;
+			children = (
+				401657A2B41B10A022FA0D55 /* RootTabView.swift */,
+				8061EE7C457066B411625D0B /* YourAccountingTutorApp.swift */,
+				A2D826F8A31BFB6B4459EC04 /* EquationImpactView.swift */,
+				DB5792A3F582C52996250FAA /* JournalEntryTableView.swift */,
+				B838EFC87F9E744C9D814BD0 /* Theme.swift */,
+				D46D1C24EB7C5189FF16066B /* FlashcardDetailView.swift */,
+				5EE820A7AAEA0C102A6AA3AB /* FlashcardsHomeView.swift */,
+				0B80B422624D6DDD0487AC02 /* ChapterLessonsView.swift */,
+				72FE2358493C23DEBEB98A21 /* LessonReaderView.swift */,
+				121B61E1AD85F121EF6E5D62 /* LessonsHomeView.swift */,
+				2D5CDCDFE4DDAE4FD7F4D435 /* PracticeComingSoonView.swift */,
+				9269D16CD1D178334436EF0E /* ProgressComingSoonView.swift */,
+				050686657C956B71CF529551 /* ContentModels.swift */,
+				CA97A58AC0ADCE69C5016FD1 /* PersistenceModels.swift */,
+				9B0873AD42A497523A0E9EDC /* AccountingValidator.swift */,
+				51542D021DEB9280B0F9846F /* ContentLoader.swift */,
+				953C73B9C09E35A59E2292EC /* Assets.xcassets */,
+				2EBFFC52561EE566B2ACB7AF /* Curriculum */,
+			);
+			name = "App Sources";
+			sourceTree = "<group>";
+		};
+		616A58DA5262901E63F04149 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				38384FBC361603F39F5C01B8 /* YourAccountingTutorTests */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
+		38384FBC361603F39F5C01B8 /* YourAccountingTutorTests */ = {
+			isa = PBXGroup;
+			children = (
+				63E2C1153F3BAAC4A610E01D /* AccountingValidatorTests.swift */,
+				FF105C971C90437CE1651E73 /* ContentIntegrityTests.swift */,
+			);
+			name = YourAccountingTutorTests;
+			sourceTree = "<group>";
+		};
+		5ADE8A4128725EB9150C196B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D9730C12B890D116AC692E1F /* YourAccountingTutor.app */,
+				D4AAB62B5A869C705C2697C1 /* YourAccountingTutorTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C9F45524962D088FBA96DA08 /* YourAccountingTutor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 167DB007BBECE054C32556F9 /* Build configuration list for PBXNativeTarget "YourAccountingTutor" */;
+			buildPhases = (
+				41ED05EA83389923FAF933EC /* Sources */,
+				DB052A693DFA083C97CFD78C /* Frameworks */,
+				958DBBA97004D87E8629DCC9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YourAccountingTutor;
+			productName = YourAccountingTutor;
+			productReference = D9730C12B890D116AC692E1F /* YourAccountingTutor.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8F0379096AA8F104338DFB3C /* YourAccountingTutorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 74DD1FC351504944467462C3 /* Build configuration list for PBXNativeTarget "YourAccountingTutorTests" */;
+			buildPhases = (
+				7430434E627133E9805C8B90 /* Sources */,
+				B34FE35FE61A97159588B077 /* Frameworks */,
+				46DDF60399A3A2DDDF986F24 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				94C3B45D3B4FD5E6792991A8 /* PBXTargetDependency */,
+			);
+			name = YourAccountingTutorTests;
+			productName = YourAccountingTutorTests;
+			productReference = D4AAB62B5A869C705C2697C1 /* YourAccountingTutorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		16EEAF57BAFC2A41CAB7C99A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C9F45524962D088FBA96DA08 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					8F0379096AA8F104338DFB3C = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = C9F45524962D088FBA96DA08;
+					};
+				};
+			};
+			buildConfigurationList = ABB93FBCC15575B117D00B01 /* Build configuration list for PBXProject "YourAccountingTutor" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3C9D7F1ECE6B1C2C05B9A223;
+			productRefGroup = 5ADE8A4128725EB9150C196B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C9F45524962D088FBA96DA08 /* YourAccountingTutor */,
+				8F0379096AA8F104338DFB3C /* YourAccountingTutorTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		958DBBA97004D87E8629DCC9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9600CAE3852D9ECD03B826B /* Assets.xcassets in Resources */,
+				C3359E4F1F5F523F82FCFB8D /* Curriculum in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		46DDF60399A3A2DDDF986F24 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		41ED05EA83389923FAF933EC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				153F75516743F0634D0DD851 /* RootTabView.swift in Sources */,
+				BF479ACFBABEAD4CA836E428 /* YourAccountingTutorApp.swift in Sources */,
+				EEE80AF39F9A32EB3580CD10 /* EquationImpactView.swift in Sources */,
+				22DF3783B303F3E378FF8BA4 /* JournalEntryTableView.swift in Sources */,
+				092516A12EDECBE79306EF59 /* Theme.swift in Sources */,
+				B5EE3996D067A2B3F9BE9A95 /* FlashcardDetailView.swift in Sources */,
+				50DDA2B91EC892EA490C91C2 /* FlashcardsHomeView.swift in Sources */,
+				7D86F110A082FC6D14181B47 /* ChapterLessonsView.swift in Sources */,
+				BCEEFF334B644E9A1F3CF4F3 /* LessonReaderView.swift in Sources */,
+				1CB9E34E7E6937EDF6E710DD /* LessonsHomeView.swift in Sources */,
+				7042D100079AA07F3AC9B2B0 /* PracticeComingSoonView.swift in Sources */,
+				03D740CC6419977572A2F3DC /* ProgressComingSoonView.swift in Sources */,
+				58960E5D3A149DCAB8456F7D /* ContentModels.swift in Sources */,
+				0714DAF765378F69B59EFAAA /* PersistenceModels.swift in Sources */,
+				DDA6205EC5D12A31ECB0556E /* AccountingValidator.swift in Sources */,
+				5CDCAF87AC870E4AB70A058B /* ContentLoader.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7430434E627133E9805C8B90 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BAD3B2F08A0AA1CB9E0CD2BD /* AccountingValidatorTests.swift in Sources */,
+				EAB89BD8EACC11AA4EDDE524 /* ContentIntegrityTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		94C3B45D3B4FD5E6792991A8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C9F45524962D088FBA96DA08 /* YourAccountingTutor */;
+			targetProxy = 3D8C663C63FCD7CE4CE6B99A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E7E9594C1FA105314C42C99D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AD597AE77A2199DD2B06944A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E0D303AEF86F794967282AB9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_ALLOWED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = YourAccountingTutor;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.youraccountingtutor.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0C7D4450E236ABA0D114105F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_ALLOWED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = YourAccountingTutor;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.youraccountingtutor.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		0A2025B346312FBA6D376006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.youraccountingtutor.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YourAccountingTutor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/YourAccountingTutor";
+			};
+			name = Debug;
+		};
+		38A8F7D155FC6AE5FB9383B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.youraccountingtutor.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YourAccountingTutor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/YourAccountingTutor";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		ABB93FBCC15575B117D00B01 /* Build configuration list for PBXProject "YourAccountingTutor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7E9594C1FA105314C42C99D /* Debug */,
+				AD597AE77A2199DD2B06944A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		167DB007BBECE054C32556F9 /* Build configuration list for PBXNativeTarget "YourAccountingTutor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0D303AEF86F794967282AB9 /* Debug */,
+				0C7D4450E236ABA0D114105F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		74DD1FC351504944467462C3 /* Build configuration list for PBXNativeTarget "YourAccountingTutorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A2025B346312FBA6D376006 /* Debug */,
+				38A8F7D155FC6AE5FB9383B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 16EEAF57BAFC2A41CAB7C99A /* Project object */;
+}
