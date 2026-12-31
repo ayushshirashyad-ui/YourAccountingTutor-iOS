@@ -1,0 +1,26 @@
+{
+  "id": "ch01",
+  "chapterNumber": 1,
+  "title": "Introduction to Accounting and Businesses",
+  "subtitle": "This is an introduction to accounting and businesses",
+  "lessons": [
+    {
+      "id": "ch01_l01",
+      "order": 1,
+      "title": "Describe the nature of businesses",
+      "estimatedMinutes": 4,
+      "coreRule": "TODO: Update this later",
+      "pitfall": "TODO: Update this later"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "ch01_c01",
+      "title": "Types of businesses",
+      "type": "concept",
+      "front": "Name the 3 types of businesses",
+      "back": "Manufacturing, Merchandising, Service"
+    }
+  ]
+}
+
