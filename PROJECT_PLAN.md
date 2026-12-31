@@ -155,7 +155,8 @@ YourAccountingTutor-iOS/
 ├── PROJECT_PLAN.md
 ├── docs/
 │   ├── mockups.html
-│   └── content_build_plan_2_tab_mvp.md
+│   ├── content_build_plan_2_tab_mvp.md
+│   └── chapter_template.docx
 └── YourAccountingTutor/
     ├── YourAccountingTutor.xcodeproj
     ├── App/
